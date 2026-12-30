@@ -1,14 +1,17 @@
 name: Stage FixLens 15
 on:
-  push:
-    branches: [codex/fixlens-store15]
-    paths: ['Tools/store15.py', '.github/workflows/store15.yml']
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Type FixLens-15 to reapply the archived listing to the rejected draft'
+        required: true
 permissions:
   contents: read
   actions: read
 concurrency: fixlens-store15
 jobs:
   stage:
+    if: inputs.stage == 'FixLens-15' && github.ref == 'refs/heads/codex/fixlens-store15'
     runs-on: ubuntu-latest
     timeout-minutes: 55
     steps:
