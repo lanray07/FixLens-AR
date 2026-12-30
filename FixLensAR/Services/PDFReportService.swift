@@ -18,39 +18,31 @@ final class PDFReportService {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(safeTitle)-\(UUID().uuidString.prefix(8)).pdf")
 
         try renderer.writePDF(to: url) { context in
-            context.beginPage()
-            draw(payload: payload, in: pageBounds)
+            draw(payload: payload, in: pageBounds, context: context)
         }
 
         return url
     }
 
-    private func draw(payload: MaintenanceReportPayload, in bounds: CGRect) {
-        let margin: CGFloat = 48
-        var cursorY: CGFloat = margin
-
-        cursorY = draw("FixLens AR", at: cursorY, in: bounds, margin: margin, font: .systemFont(ofSize: 28, weight: .bold), color: .systemBlue)
-        cursorY = draw(payload.title, at: cursorY + 10, in: bounds, margin: margin, font: .systemFont(ofSize: 20, weight: .semibold), color: .label)
-        cursorY = draw(payload.subtitle, at: cursorY + 8, in: bounds, margin: margin, font: .systemFont(ofSize: 12), color: .secondaryLabel)
-        cursorY = draw("Generated \(payload.generatedAt.formatted(date: .abbreviated, time: .shortened))", at: cursorY + 10, in: bounds, margin: margin, font: .systemFont(ofSize: 11), color: .secondaryLabel)
-
-        cursorY += 22
-        cursorY = draw("Appliance Health", at: cursorY, in: bounds, margin: margin, font: .systemFont(ofSize: 16, weight: .bold), color: .label)
-        for appliance in payload.appliances.prefix(8) {
-            cursorY = draw("• \(appliance.applianceType.displayName) - \(appliance.healthScore)% health - \(appliance.modelPlaceholder)", at: cursorY + 8, in: bounds, margin: margin, font: .systemFont(ofSize: 11), color: .label)
+    private func draw(payload: MaintenanceReportPayload, in bounds: CGRect, context: UIGraphicsPDFRendererContext) {
+        var y: CGFloat = 44
+        context.beginPage()
+        func line(_ value: String, heading: Bool = false) {
+            let font = UIFont.systemFont(ofSize: heading ? 16 : 12, weight: heading ? .bold : .regular)
+            let height = value.height(constrainedTo: bounds.width - 88, font: font)
+            if y + height > bounds.height - 44 { context.beginPage(); y = 44 }
+            y = draw(value, at: y, in: bounds, margin: 44, font: font, color: heading ? .systemBlue : .black) + 8
         }
-
-        cursorY += 18
-        cursorY = draw("Open Maintenance Tasks", at: cursorY, in: bounds, margin: margin, font: .systemFont(ofSize: 16, weight: .bold), color: .label)
-        for task in payload.tasks.filter({ !$0.completed }).prefix(10) {
-            cursorY = draw("• \(task.title) due \(task.dueDate.formatted(date: .abbreviated, time: .omitted))", at: cursorY + 8, in: bounds, margin: margin, font: .systemFont(ofSize: 11), color: .label)
+        line("FixLens AR · " + payload.generatedAt.formatted(), heading: true)
+        for item in payload.appliances {
+            line([item.propertyName ?? "", item.applianceType.displayName, item.modelPlaceholder].filter { !$0.isEmpty }.joined(separator: " · "), heading: true)
+            for task in payload.tasks where task.applianceId == item.id {
+                let date = task.completedAt ?? task.dueDate
+                let state = task.category == "Observation" ? "Observation" : (task.completed ? "Completed" : "Due")
+                line(state + " · " + date.formatted() + " · " + task.title.components(separatedBy: .newlines).joined(separator: " "))
+            }
         }
-
-        cursorY += 18
-        cursorY = draw("Safety Notes", at: cursorY, in: bounds, margin: margin, font: .systemFont(ofSize: 16, weight: .bold), color: .label)
-        for note in payload.safetyNotes.prefix(8) {
-            cursorY = draw("• \(note)", at: cursorY + 8, in: bounds, margin: margin, font: .systemFont(ofSize: 10), color: .systemRed)
-        }
+        for note in payload.safetyNotes { line(note) }
     }
 
     @discardableResult
@@ -62,7 +54,7 @@ final class PDFReportService {
             .foregroundColor: color,
             .paragraphStyle: paragraph
         ]
-        let rect = CGRect(x: margin, y: y, width: bounds.width - margin * 2, height: 74)
+        let rect = CGRect(x: margin, y: y, width: bounds.width - margin * 2, height: bounds.height - y)
         (text as NSString).draw(in: rect, withAttributes: attributes)
         return y + text.height(constrainedTo: rect.width, font: font) + 2
     }

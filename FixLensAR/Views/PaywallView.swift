@@ -13,7 +13,7 @@ struct PaywallView: View {
                     Text("FixLens Pro")
                         .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
-                    Text("Unlimited scans, AR overlays, voice guidance, appliance history, maintenance calendar, and property reports.")
+                    Text("Keep three appliance records free. Pro adds unlimited records and PDF reports. Property Pro also groups records by location.")
                         .font(.subheadline)
                         .foregroundStyle(FixLensTheme.secondaryText)
                 }

@@ -11,7 +11,7 @@ struct FixLensARApp: App {
     init() {
         let subscriptionStore = SubscriptionStore()
         _subscriptionStore = StateObject(wrappedValue: subscriptionStore)
-        _services = StateObject(wrappedValue: AppServices.mock(subscriptionStore: subscriptionStore))
+        _services = StateObject(wrappedValue: AppServices.local(subscriptionStore: subscriptionStore))
 
         do {
             modelContainer = try FixLensModelContainerFactory.makeContainer()
@@ -22,12 +22,20 @@ struct FixLensARApp: App {
 
     var body: some Scene {
         WindowGroup {
-            AppShellView()
+            Group {
+#if DEBUG && targetEnvironment(simulator)
+                if let code = ProcessInfo.processInfo.environment["FIXLENS_CAPTURE"] {
+                    let locale = Locale(identifier: code)
+                    NavigationStack { ApplianceScannerView() }
+                        .environment(\.locale, locale)
+                        .environment(\.layoutDirection, locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
+                } else { AppShellView() }
+#else
+                AppShellView()
+#endif
+            }
                 .environmentObject(services)
                 .environmentObject(subscriptionStore)
-                .environmentObject(services.speechRecognition)
-                .environmentObject(services.voiceRecording)
-                .environmentObject(services.waveformAnimation)
                 .modelContainer(modelContainer)
                 .preferredColorScheme(.dark)
         }

@@ -11,7 +11,7 @@ struct MaintenanceCalendarView: View {
     }
 
     private var completed: [MaintenanceTask] {
-        tasks.filter { $0.completed }
+        tasks.filter { $0.completed && $0.category != "Observation" }
     }
 
     var body: some View {
@@ -54,9 +54,7 @@ struct MaintenanceCalendarView: View {
     private func toggle(_ task: MaintenanceTask) {
         task.completed.toggle()
         task.completedAt = task.completed ? .now : nil
-        if !task.completed {
-            Task { await services.notifications.scheduleReminder(for: task) }
-        }
+        Task { await services.notifications.scheduleReminder(for: task) }
         try? modelContext.save()
     }
 }

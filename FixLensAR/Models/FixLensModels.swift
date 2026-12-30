@@ -160,9 +160,9 @@ enum SubscriptionPlan: String, CaseIterable, Identifiable, Codable, Hashable {
         case .free:
             ["Limited scans", "Basic maintenance guides", "Limited troubleshooting"]
         case .proMonthly, .proYearly:
-            ["Unlimited scans", "AR overlays", "Voice guidance", "Appliance history", "Maintenance calendar"]
+            ["Unlimited appliance records", "PDF inspection reports"]
         case .propertyProMonthly:
-            ["Multiple properties", "Appliance inventory", "Advanced reports", "Landlord dashboard"]
+            ["Unlimited appliance records", "PDF inspection reports", "Group appliances by property"]
         }
     }
 }
@@ -212,6 +212,7 @@ final class Appliance {
     @Attribute(.unique) var id: UUID
     var applianceTypeRaw: String
     var modelPlaceholder: String
+    var propertyName: String?
     var installDate: Date?
     var healthScore: Int
     var createdAt: Date
@@ -383,5 +384,94 @@ final class SubscriptionState {
 
     var plan: SubscriptionPlan {
         SubscriptionPlan(rawValue: planRaw) ?? .free
+    }
+}
+
+struct InspectionCopy {
+    static let translations = [
+        "en": "Add appliance|Read label|Model|Appliance|Property|Inspection|Date|Save|History|Washing machine|Dishwasher|Fridge|Boiler|Other",
+        "fr": "Ajouter un appareil|Lire l’étiquette|Modèle|Appareil|Logement|Inspection|Date|Enregistrer|Historique|Lave-linge|Lave-vaisselle|Réfrigérateur|Chaudière|Autre",
+        "es": "Añadir aparato|Leer etiqueta|Modelo|Aparato|Vivienda|Revisión|Fecha|Guardar|Historial|Lavadora|Lavavajillas|Frigorífico|Caldera|Otro",
+        "de": "Gerät hinzufügen|Etikett scannen|Modell|Gerät|Objekt|Prüfung|Datum|Speichern|Verlauf|Waschmaschine|Geschirrspüler|Kühlschrank|Heizkessel|Sonstiges",
+        "it": "Aggiungi apparecchio|Leggi etichetta|Modello|Apparecchio|Immobile|Controllo|Data|Salva|Cronologia|Lavatrice|Lavastoviglie|Frigorifero|Caldaia|Altro",
+        "pt": "Adicionar aparelho|Ler etiqueta|Modelo|Aparelho|Imóvel|Inspeção|Data|Guardar|Histórico|Máquina de lavar roupa|Máquina de lavar louça|Frigorífico|Caldeira|Outro",
+        "pt-BR": "Adicionar aparelho|Ler etiqueta|Modelo|Aparelho|Imóvel|Inspeção|Data|Salvar|Histórico|Lavadora|Lava-louças|Geladeira|Caldeira|Outro",
+        "nl": "Apparaat toevoegen|Etiket lezen|Model|Apparaat|Woning|Inspectie|Datum|Opslaan|Geschiedenis|Wasmachine|Vaatwasser|Koelkast|Cv-ketel|Anders",
+        "pl": "Dodaj urządzenie|Odczytaj etykietę|Model|Urządzenie|Nieruchomość|Przegląd|Data|Zapisz|Historia|Pralka|Zmywarka|Lodówka|Kocioł|Inne",
+        "ar": "إضافة جهاز|قراءة الملصق|الطراز|الجهاز|العقار|الفحص|التاريخ|حفظ|السجل|غسالة ملابس|غسالة أطباق|ثلاجة|مرجل|أخرى",
+        "hi": "उपकरण जोड़ें|लेबल पढ़ें|मॉडल|उपकरण|संपत्ति|निरीक्षण|तारीख|सहेजें|इतिहास|वॉशिंग मशीन|डिशवॉशर|फ्रिज|बॉयलर|अन्य",
+        "ja": "機器を追加|ラベルを読み取る|型番|機器|物件|点検|日付|保存|履歴|洗濯機|食器洗い機|冷蔵庫|ボイラー|その他",
+        "ko": "기기 추가|라벨 읽기|모델|기기|건물|점검|날짜|저장|기록|세탁기|식기세척기|냉장고|보일러|기타",
+        "zh": "添加设备|读取标签|型号|设备|房产|检查|日期|保存|历史记录|洗衣机|洗碗机|冰箱|锅炉|其他",
+        "zh-Hant": "新增設備|讀取標籤|型號|設備|房產|檢查|日期|儲存|歷史紀錄|洗衣機|洗碗機|冰箱|鍋爐|其他",
+        "tr": "Cihaz ekle|Etiketi oku|Model|Cihaz|Mülk|Kontrol|Tarih|Kaydet|Geçmiş|Çamaşır makinesi|Bulaşık makinesi|Buzdolabı|Kazan|Diğer",
+        "id": "Tambah peralatan|Baca label|Model|Peralatan|Properti|Pemeriksaan|Tanggal|Simpan|Riwayat|Mesin cuci|Mesin pencuci piring|Kulkas|Ketel|Lainnya",
+        "sv": "Lägg till apparat|Läs etikett|Modell|Apparat|Fastighet|Kontroll|Datum|Spara|Historik|Tvättmaskin|Diskmaskin|Kylskåp|Värmepanna|Annat",
+        "ca": "Afegeix un aparell|Llegeix l’etiqueta|Model|Aparell|Immoble|Revisió|Data|Desa|Historial|Rentadora|Rentaplats|Nevera|Caldera|Altres",
+        "hr": "Dodaj uređaj|Očitaj oznaku|Model|Uređaj|Nekretnina|Pregled|Datum|Spremi|Povijest|Perilica rublja|Perilica posuđa|Hladnjak|Kotao|Ostalo",
+        "cs": "Přidat spotřebič|Načíst štítek|Model|Spotřebič|Nemovitost|Kontrola|Datum|Uložit|Historie|Pračka|Myčka|Lednice|Kotel|Jiné",
+        "da": "Tilføj apparat|Læs mærkat|Model|Apparat|Ejendom|Eftersyn|Dato|Gem|Historik|Vaskemaskine|Opvaskemaskine|Køleskab|Fyr|Andet",
+        "fi": "Lisää laite|Lue tarra|Malli|Laite|Kiinteistö|Tarkastus|Päivä|Tallenna|Historia|Pesukone|Astianpesukone|Jääkaappi|Kattila|Muu",
+        "el": "Προσθήκη συσκευής|Σάρωση ετικέτας|Μοντέλο|Συσκευή|Ακίνητο|Έλεγχος|Ημερομηνία|Αποθήκευση|Ιστορικό|Πλυντήριο ρούχων|Πλυντήριο πιάτων|Ψυγείο|Λέβητας|Άλλο",
+        "he": "הוספת מכשיר|קריאת תווית|דגם|מכשיר|נכס|בדיקה|תאריך|שמירה|היסטוריה|מכונת כביסה|מדיח כלים|מקרר|דוד|אחר",
+        "hu": "Készülék hozzáadása|Címke olvasása|Modell|Készülék|Ingatlan|Ellenőrzés|Dátum|Mentés|Előzmények|Mosógép|Mosogatógép|Hűtőszekrény|Kazán|Egyéb",
+        "ms": "Tambah peralatan|Baca label|Model|Peralatan|Hartanah|Pemeriksaan|Tarikh|Simpan|Sejarah|Mesin basuh|Mesin basuh pinggan|Peti sejuk|Dandang|Lain-lain",
+        "nb": "Legg til apparat|Les etikett|Modell|Apparat|Eiendom|Kontroll|Dato|Lagre|Historikk|Vaskemaskin|Oppvaskmaskin|Kjøleskap|Varmekjele|Annet",
+        "ro": "Adaugă aparat|Citește eticheta|Model|Aparat|Proprietate|Inspecție|Data|Salvează|Istoric|Mașină de spălat rufe|Mașină de spălat vase|Frigider|Centrală|Altele",
+        "ru": "Добавить прибор|Считать этикетку|Модель|Прибор|Объект|Осмотр|Дата|Сохранить|История|Стиральная машина|Посудомоечная машина|Холодильник|Котёл|Другое",
+        "sk": "Pridať spotrebič|Načítať štítok|Model|Spotrebič|Nehnuteľnosť|Kontrola|Dátum|Uložiť|História|Práčka|Umývačka riadu|Chladnička|Kotol|Iné",
+        "sl": "Dodaj napravo|Preberi oznako|Model|Naprava|Nepremičnina|Pregled|Datum|Shrani|Zgodovina|Pralni stroj|Pomivalni stroj|Hladilnik|Kotel|Drugo",
+        "th": "เพิ่มเครื่องใช้|อ่านฉลาก|รุ่น|เครื่องใช้|ที่พัก|ตรวจสอบ|วันที่|บันทึก|ประวัติ|เครื่องซักผ้า|เครื่องล้างจาน|ตู้เย็น|หม้อต้ม|อื่น ๆ",
+        "uk": "Додати прилад|Зчитати етикетку|Модель|Прилад|Об’єкт|Огляд|Дата|Зберегти|Історія|Пральна машина|Посудомийна машина|Холодильник|Котел|Інше",
+        "vi": "Thêm thiết bị|Đọc nhãn|Mẫu máy|Thiết bị|Nhà ở|Kiểm tra|Ngày|Lưu|Lịch sử|Máy giặt|Máy rửa bát|Tủ lạnh|Nồi hơi|Khác",
+        "bn": "যন্ত্র যোগ করুন|লেবেল পড়ুন|মডেল|যন্ত্র|সম্পত্তি|পরিদর্শন|তারিখ|সংরক্ষণ|ইতিহাস|ওয়াশিং মেশিন|ডিশওয়াশার|ফ্রিজ|বয়লার|অন্যান্য",
+        "gu": "ઉપકરણ ઉમેરો|લેબલ વાંચો|મોડેલ|ઉપકરણ|મિલકત|તપાસ|તારીખ|સાચવો|ઇતિહાસ|વોશિંગ મશીન|ડિશવોશર|ફ્રિજ|બોઇલર|અન્ય",
+        "kn": "ಉಪಕರಣ ಸೇರಿಸಿ|ಲೇಬಲ್ ಓದಿ|ಮಾದರಿ|ಉಪಕರಣ|ಆಸ್ತಿ|ಪರಿಶೀಲನೆ|ದಿನಾಂಕ|ಉಳಿಸಿ|ಇತಿಹಾಸ|ವಾಷಿಂಗ್ ಮೆಷಿನ್|ಡಿಶ್‌ವಾಶರ್|ಫ್ರಿಜ್|ಬಾಯ್ಲರ್|ಇತರೆ",
+        "ml": "ഉപകരണം ചേർക്കുക|ലേബൽ വായിക്കുക|മോഡൽ|ഉപകരണം|വസ്തു|പരിശോധന|തീയതി|സംരക്ഷിക്കുക|ചരിത്രം|വാഷിംഗ് മെഷീൻ|ഡിഷ്‌വാഷർ|ഫ്രിഡ്ജ്|ബോയിലർ|മറ്റുള്ളവ",
+        "mr": "उपकरण जोडा|लेबल वाचा|मॉडेल|उपकरण|मालमत्ता|तपासणी|तारीख|जतन करा|इतिहास|वॉशिंग मशीन|डिशवॉशर|फ्रिज|बॉयलर|इतर",
+        "or": "ଉପକରଣ ଯୋଡ଼ନ୍ତୁ|ଲେବଲ୍ ପଢ଼ନ୍ତୁ|ମଡେଲ୍|ଉପକରଣ|ସମ୍ପତ୍ତି|ଯାଞ୍ଚ|ତାରିଖ|ସଞ୍ଚୟ|ଇତିହାସ|ୱାଶିଂ ମେସିନ୍|ଡିଶୱାଶର୍|ଫ୍ରିଜ୍|ବଏଲର୍|ଅନ୍ୟ",
+        "pa": "ਉਪਕਰਣ ਜੋੜੋ|ਲੇਬਲ ਪੜ੍ਹੋ|ਮਾਡਲ|ਉਪਕਰਣ|ਜਾਇਦਾਦ|ਜਾਂਚ|ਤਾਰੀਖ|ਸੰਭਾਲੋ|ਇਤਿਹਾਸ|ਵਾਸ਼ਿੰਗ ਮਸ਼ੀਨ|ਡਿਸ਼ਵਾਸ਼ਰ|ਫਰਿੱਜ|ਬਾਇਲਰ|ਹੋਰ",
+        "ta": "சாதனம் சேர்க்கவும்|லேபிளைப் படிக்கவும்|மாதிரி|சாதனம்|சொத்து|ஆய்வு|தேதி|சேமி|வரலாறு|சலவை இயந்திரம்|பாத்திரம் கழுவும் இயந்திரம்|குளிர்சாதனப் பெட்டி|கொதிகலன்|மற்றவை",
+        "te": "పరికరం జోడించండి|లేబుల్ చదవండి|మోడల్|పరికరం|ఆస్తి|తనిఖీ|తేదీ|సేవ్ చేయండి|చరిత్ర|వాషింగ్ మెషీన్|డిష్‌వాషర్|ఫ్రిజ్|బాయిలర్|ఇతరాలు",
+        "ur": "آلہ شامل کریں|لیبل پڑھیں|ماڈل|آلہ|جائیداد|معائنہ|تاریخ|محفوظ کریں|تاریخچہ|واشنگ مشین|ڈش واشر|فریج|بوائلر|دیگر",
+    ]
+    let words: [String]
+    init(_ locale: Locale) {
+        let code = locale.language.languageCode?.identifier ?? "en"
+        var key = code == "no" ? "nb" : code
+        if code == "zh", locale.language.script?.identifier == "Hant" { key = "zh-Hant" }
+        if code == "pt", locale.region?.identifier == "BR" { key = "pt-BR" }
+        words = (Self.translations[key] ?? Self.translations["en"]!).components(separatedBy: "|")
+    }
+    var add: String { words[0] }
+    var scan: String { words[1] }
+    var model: String { words[2] }
+    var device: String { words[3] }
+    var site: String { words[4] }
+    var check: String { words[5] }
+    var date: String { words[6] }
+    var save: String { words[7] }
+    var history: String { words[8] }
+    var washer: String { words[9] }
+    var dishwasher: String { words[10] }
+    var fridge: String { words[11] }
+    var boiler: String { words[12] }
+    var other: String { words[13] }
+    func name(_ type: ApplianceType) -> String {
+        switch type {
+        case .washingMachine: washer
+        case .dishwasher: dishwasher
+        case .fridge: fridge
+        case .boiler: boiler
+        case .unknown: "—"
+        default: type.displayName
+        }
+    }
+
+    func suggest(_ value: String) -> ApplianceType? {
+        let matches = ApplianceType.allCases.filter { type in
+            type != .unknown && [name(type), type.displayName].contains { value.localizedCaseInsensitiveContains($0) }
+        }
+        return matches.count == 1 ? matches.first : nil
     }
 }

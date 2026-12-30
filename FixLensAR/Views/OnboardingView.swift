@@ -14,10 +14,10 @@ struct OnboardingView: View {
                     Text("FixLens AR")
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
-                    Text("Point your camera. Understand what to do next.")
+                    Text("Start your appliance log.")
                         .font(.title3.weight(.medium))
                         .foregroundStyle(FixLensTheme.secondaryText)
-                    Text("See maintenance instructions directly on the appliance.")
+                    Text("Read model labels, record observations and plan checks.")
                         .font(.headline)
                         .foregroundStyle(FixLensTheme.emerald)
                 }

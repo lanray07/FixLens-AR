@@ -7,14 +7,12 @@ struct ARMaintenanceView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> ARView {
         let arView = ARView(frame: .zero)
-        engine.loadSteps(for: applianceType)
-        engine.configure(arView)
-        engine.updateOverlay(in: arView)
+        DispatchQueue.main.async { engine.configure(arView, type: applianceType) }
         return arView
     }
 
     func updateUIView(_ arView: ARView, context: Context) {
-        engine.updateOverlay(in: arView)
+
     }
 
     static func dismantleUIView(_ arView: ARView, coordinator: ()) {

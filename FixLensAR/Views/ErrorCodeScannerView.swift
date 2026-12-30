@@ -11,7 +11,7 @@ struct ErrorCodeScannerView: View {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
                     title: "Error Code Scanner",
-                    subtitle: "OCR architecture for appliance displays and warning indicators.",
+                    subtitle: "Read display text and check the code against your model manual.",
                     icon: "text.viewfinder"
                 )
 
@@ -32,24 +32,14 @@ struct ErrorCodeScannerView: View {
                             .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                         HStack(spacing: 12) {
-                            Button {
-                                Task { await viewModel.mockScanDisplay() }
-                            } label: {
-                                Label("Mock OCR", systemImage: "viewfinder")
-                                    .font(.headline.weight(.semibold))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 13)
-                                    .background(FixLensTheme.electricBlue, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                                    .foregroundStyle(.white)
-                            }
-                            .buttonStyle(.plain)
+                            ReadLabelButton(value: $viewModel.code)
 
                             Button {
                                 Task {
                                     await viewModel.interpret(service: services.errorCodes, context: modelContext)
                                 }
                             } label: {
-                                Label("Explain", systemImage: "sparkles")
+                                Label("Review", systemImage: "sparkles")
                                     .font(.headline.weight(.semibold))
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 13)
@@ -82,5 +72,7 @@ struct ErrorCodeScannerView: View {
         }
         .background(PremiumBackground())
         .navigationTitle("Error Code")
+        .onChange(of: viewModel.code) { viewModel.result = nil }
+        .onChange(of: viewModel.selectedType) { viewModel.result = nil }
     }
 }

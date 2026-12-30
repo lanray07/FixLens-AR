@@ -29,7 +29,7 @@ struct ApplianceCard: View {
             }
 
             Spacer(minLength: 0)
-            HealthScoreRing(score: appliance.healthScore, size: 58)
+            Image(systemName: "chevron.forward")
         }
         .padding(16)
         .glassPanel(cornerRadius: 20)

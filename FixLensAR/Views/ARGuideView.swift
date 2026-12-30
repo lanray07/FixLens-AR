@@ -14,7 +14,7 @@ struct ARGuideView: View {
                 .ignoresSafeArea()
 
             LinearGradient(colors: [.black.opacity(0.72), .clear, .black.opacity(0.78)], startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+                .ignoresSafeArea().allowsHitTesting(false)
 
             VStack(spacing: 14) {
                 topOverlay
@@ -54,9 +54,14 @@ struct ARGuideView: View {
                 SafetyBanner(title: "Stop before unsafe work", warnings: SafetyPolicy.warnings(for: applianceType))
             }
 
+            Picker("Component", selection: $engine.selected) {
+                ForEach(engine.instructionSteps.indices, id: \.self) { i in
+                    Text(engine.instructionSteps[i].component).tag(i)
+                }
+            }.background(.regularMaterial, in: Capsule())
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    ForEach(engine.instructionSteps) { step in
+                    ForEach(engine.instructionSteps.filter { $0.number == engine.selected + 1 }) { step in
                         ARGuideCard(step: step)
                             .frame(width: 290)
                     }

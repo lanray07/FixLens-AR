@@ -1,0 +1,37 @@
+name: Inspection previews
+on:
+  push:
+    branches: [codex/fixlens-inspections]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: macos-26
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build simulator app
+        run: |
+          set -o pipefail
+          xcodebuild -quiet -project FixLensAR.xcodeproj -scheme FixLensAR -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/out" CODE_SIGNING_ALLOWED=NO build
+      - name: Capture localised forms
+        run: |
+          set -eu
+          mkdir previews
+          for pattern in 'iPhone .* Pro Max' 'iPad Pro 13'; do
+            id=$(xcrun simctl list devices available -j | jq -r --arg re "$pattern" '[.devices | to_entries[] | select(.key|contains("iOS")) | .value[] | select(.name|test($re))] | last.udid')
+            xcrun simctl bootstatus "$id" -b
+            xcrun simctl install "$id" "$RUNNER_TEMP/out/Build/Products/Debug-iphonesimulator/FixLensAR.app"
+            for code in ar-SA bn-IN ca zh-Hans zh-Hant hr cs da nl-NL en-AU en-CA en-GB en-US fi fr-FR fr-CA de-DE el gu-IN he hi hu id it ja kn-IN ko ms ml-IN mr-IN nb or-IN pl pt-BR pt-PT pa-IN ro ru sk sl es-MX es-ES sv ta-IN te-IN th tr uk ur-PK vi; do
+              SIMCTL_CHILD_FIXLENS_CAPTURE="$code" xcrun simctl launch --terminate-running-process "$id" com.fixlensar.app -AppleLanguages "($code)" -AppleLocale "$code"
+              sleep 3
+              xcrun simctl io "$id" screenshot "previews/$code-${pattern%% *}.png"
+            done
+            xcrun simctl shutdown "$id"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inspection-previews
+          path: previews
+          if-no-files-found: error

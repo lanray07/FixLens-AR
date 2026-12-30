@@ -8,7 +8,7 @@ struct TroubleshooterView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "AI Troubleshooter",
+                    title: "Symptom review",
                     subtitle: "Cautious language, possible causes, and escalation advice.",
                     icon: "wrench.adjustable"
                 )

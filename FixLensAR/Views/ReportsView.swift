@@ -9,6 +9,7 @@ struct ReportsView: View {
     @Query(sort: \MaintenanceReport.createdAt, order: .reverse) private var reports: [MaintenanceReport]
     @StateObject private var viewModel = ReportsViewModel()
 
+    @EnvironmentObject var store: SubscriptionStore
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
@@ -25,10 +26,14 @@ struct ReportsView: View {
                     SafetyPolicy.educationalDisclaimer
                 ])
 
+                if !store.isPro {
+                    NavigationLink("FixLens Pro", value: AppRoute.paywall)
+                } else {
                 PrimaryActionButton(title: "Export Property Report", systemImage: "square.and.arrow.up", isLoading: viewModel.isExporting) {
                     viewModel.export(appliances: appliances, tasks: tasks, context: modelContext, pdfService: services.pdfReports)
                 }
 
+                }
                 if let errorMessage = viewModel.errorMessage {
                     ErrorStateView(message: errorMessage)
                 }

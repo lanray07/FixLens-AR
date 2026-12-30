@@ -4,62 +4,46 @@ import RealityKit
 import UIKit
 
 @MainActor
-final class AROverlayEngine: ObservableObject {
+final class AROverlayEngine: NSObject, ObservableObject {
     @Published var instructionSteps: [ARInstructionStep] = []
     @Published var trackingState = "Move the camera toward the appliance"
     @Published var isARSupported = ARWorldTrackingConfiguration.isSupported
 
-    private var placedOverlay = false
+    @Published var selected = 0
+    private var pins: [Int: AnchorEntity] = [:]
 
-    func loadSteps(for applianceType: ApplianceType) {
-        instructionSteps = ComponentLabelingEngine().steps(for: applianceType)
+    func configure(_ view: ARView, type: ApplianceType) {
+        instructionSteps = ComponentLabelingEngine().steps(for: type)
+        pins.removeAll()
+        guard isARSupported else { trackingState = "AR unavailable"; return }
+        let config = ARWorldTrackingConfiguration()
+        config.planeDetection = [.horizontal, .vertical]
+        view.session.run(config)
+        trackingState = "Choose a component and tap its visible location"
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(place(_:))))
     }
 
-    func configure(_ arView: ARView) {
-        arView.environment.background = .cameraFeed()
-
-        guard ARWorldTrackingConfiguration.isSupported else {
-            trackingState = "AR is unavailable on this simulator or device"
+    @objc private func place(_ tap: UITapGestureRecognizer) {
+        guard let view = tap.view as? ARView, instructionSteps.indices.contains(selected) else { return }
+        guard let hit = view.raycast(from: tap.location(in: view), allowing: .existingPlaneGeometry, alignment: .any).first else {
+            trackingState = "Move slowly until a flat surface is detected"
             return
         }
-
-        let configuration = ARWorldTrackingConfiguration()
-        configuration.planeDetection = [.horizontal, .vertical]
-        configuration.environmentTexturing = .automatic
-        arView.session.run(configuration)
-        trackingState = "Tracking appliance surfaces"
-    }
-
-    func updateOverlay(in arView: ARView) {
-        guard !placedOverlay else { return }
-        placedOverlay = true
-
-        let anchor = AnchorEntity(world: SIMD3<Float>(0, -0.12, -0.72))
-        for (index, step) in instructionSteps.enumerated() {
-            let marker = ModelEntity(
-                mesh: .generateBox(size: SIMD3<Float>(0.05, 0.05, 0.012)),
-                materials: [SimpleMaterial(color: step.isWarningZone ? UIColor.systemOrange : UIColor.systemCyan, isMetallic: false)]
-            )
-            marker.name = step.component
-            marker.position = SIMD3<Float>(Float(index) * 0.09 - 0.13, Float(index % 2) * 0.08, 0)
-            anchor.addChild(marker)
-
-            let pointer = ModelEntity(
-                mesh: .generateBox(size: SIMD3<Float>(0.012, 0.012, 0.22)),
-                materials: [SimpleMaterial(color: UIColor.systemGreen.withAlphaComponent(0.86), isMetallic: false)]
-            )
-            pointer.position = SIMD3<Float>(marker.position.x, marker.position.y - 0.08, -0.08)
-            pointer.orientation = simd_quatf(angle: .pi / 4, axis: SIMD3<Float>(1, 0, 0))
-            anchor.addChild(pointer)
+        let step = instructionSteps[selected]
+        pins[selected]?.removeFromParent()
+        let anchor = AnchorEntity(world: hit.worldTransform)
+        let material = UnlitMaterial(color: step.isWarningZone ? .systemOrange : .systemTeal)
+        anchor.addChild(ModelEntity(mesh: .generateSphere(radius: 0.012), materials: [material]))
+        let text = MeshResource.generateText(step.component, extrusionDepth: 0.001, font: .systemFont(ofSize: 0.018))
+        let label = ModelEntity(mesh: text, materials: [material])
+        label.position = SIMD3(0.015, 0.01, 0)
+        if let camera = view.session.currentFrame?.camera {
+            label.orientation = simd_quatf(hit.worldTransform).inverse * simd_quatf(camera.transform)
         }
-
-        arView.scene.addAnchor(anchor)
-        trackingState = "AR maintenance labels active"
-    }
-
-    func pause(_ arView: ARView) {
-        arView.session.pause()
-        placedOverlay = false
+        anchor.addChild(label)
+        view.scene.addAnchor(anchor)
+        pins[selected] = anchor
+        trackingState = "\(pins.count)/\(instructionSteps.count) · \(step.component)"
     }
 }
 
@@ -68,7 +52,7 @@ final class ApplianceTrackingEngine {
         if applianceType.isHighRisk {
             return "Keep distance and scan external labels, controls, and warning indicators only."
         }
-        return "Center the appliance and move slowly so FixLens can identify visible maintenance components."
+        return "Pins mark your selections. Confirm each location using the model manual."
     }
 }
 

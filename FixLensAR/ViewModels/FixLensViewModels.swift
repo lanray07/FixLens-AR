@@ -27,29 +27,6 @@ final class OnboardingViewModel: ObservableObject {
         )
         context.insert(profile)
 
-        let defaultTypes: [ApplianceType] = selectedRole == .landlord || selectedRole == .propertyManager
-            ? [.boiler, .washingMachine, .fridge, .dishwasher, .electricalPanel]
-            : [.boiler, .washingMachine, .dishwasher]
-
-        for (index, type) in defaultTypes.enumerated() {
-            let appliance = Appliance(
-                applianceType: type,
-                modelPlaceholder: "\(type.displayName) Model Placeholder",
-                installDate: Calendar.current.date(byAdding: .year, value: -index - 1, to: .now),
-                healthScore: max(62, 92 - index * 7)
-            )
-            context.insert(appliance)
-
-            let task = MaintenanceTask(
-                applianceId: appliance.id,
-                title: type.isHighRisk ? "Book qualified service check" : "Routine \(type.displayName.lowercased()) maintenance",
-                dueDate: Calendar.current.date(byAdding: .day, value: 7 + index * 12, to: .now) ?? .now,
-                category: type.isHighRisk ? "Professional" : "Routine",
-                safetyLevel: type.isHighRisk ? .professionalOnly : .normal
-            )
-            context.insert(task)
-        }
-
         try? context.save()
     }
 }
@@ -71,55 +48,6 @@ final class DashboardViewModel: ObservableObject {
 
         do {
             insights = try await service.evaluateHealth(for: appliances, tasks: tasks)
-            errorMessage = nil
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-    }
-}
-
-@MainActor
-final class ScannerViewModel: ObservableObject {
-    @Published var scanContext = "washing machine with filter drawer"
-    @Published var result: ApplianceRecognitionResult?
-    @Published var isScanning = false
-    @Published var errorMessage: String?
-
-    func performScan(context: ModelContext, service: any ApplianceRecognitionService) async {
-        isScanning = true
-        defer { isScanning = false }
-
-        do {
-            let recognition = try await service.recognizeAppliance(scanContext: scanContext)
-            let appliance = Appliance(
-                applianceType: recognition.applianceType,
-                modelPlaceholder: recognition.modelPlaceholder,
-                installDate: nil,
-                healthScore: recognition.healthScore
-            )
-            context.insert(appliance)
-
-            let scan = ScanResult(
-                applianceId: appliance.id,
-                applianceType: recognition.applianceType,
-                identifiedComponents: recognition.identifiedComponents,
-                confidence: recognition.confidence
-            )
-            context.insert(scan)
-
-            for (index, recommendation) in recognition.recommendations.enumerated() {
-                let dueDate = Calendar.current.date(byAdding: .day, value: (index + 1) * 7, to: .now) ?? .now
-                context.insert(MaintenanceTask(
-                    applianceId: appliance.id,
-                    title: recommendation,
-                    dueDate: dueDate,
-                    category: recognition.applianceType.isHighRisk ? "Safety" : "Maintenance",
-                    safetyLevel: recognition.applianceType.isHighRisk ? .professionalOnly : .normal
-                ))
-            }
-
-            try? context.save()
-            result = recognition
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
@@ -181,18 +109,11 @@ final class TroubleshooterViewModel: ObservableObject {
 @MainActor
 final class ErrorCodeScannerViewModel: ObservableObject {
     @Published var selectedType: ApplianceType = .dishwasher
-    @Published var code = "E24"
+    @Published var code = ""
     @Published var recognizedText: [String] = []
     @Published var result: ErrorCodeResult?
     @Published var isLoading = false
     @Published var errorMessage: String?
-
-    private let ocrService = OCRScannerService()
-
-    func mockScanDisplay() async {
-        recognizedText = await ocrService.mockRecognizeDisplay()
-        code = recognizedText.first ?? code
-    }
 
     func interpret(service: any ErrorCodeService, context: ModelContext) async {
         guard !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
@@ -225,19 +146,6 @@ final class VoiceAssistantViewModel: ObservableObject {
 
     private let synthesizer = AVSpeechSynthesizer()
 
-    func startListening(speech: SpeechRecognitionService, recording: VoiceRecordingService, waveform: WaveformAnimationManager) {
-        recording.startRecording()
-        speech.startMockListening()
-        waveform.start()
-        transcript = speech.transcript
-    }
-
-    func stopListening(speech: SpeechRecognitionService, recording: VoiceRecordingService, waveform: WaveformAnimationManager) {
-        recording.stopRecording()
-        speech.stopListening()
-        waveform.stop()
-    }
-
     func submit(service: any VoiceAssistantService, context: ModelContext) async {
         guard !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             errorMessage = "Ask a maintenance question first."
@@ -252,7 +160,7 @@ final class VoiceAssistantViewModel: ObservableObject {
             context.insert(VoiceTranscript(transcript: transcript, generatedResponse: reply.summary))
             try? context.save()
             response = reply
-            speak(reply.spokenResponse)
+            if UserDefaults.standard.object(forKey: "voiceResponsesEnabled") as? Bool ?? true { speak(reply.spokenResponse) }
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription

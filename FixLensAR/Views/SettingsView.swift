@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
@@ -14,23 +15,38 @@ struct SettingsView: View {
     @Query private var subscriptionStates: [SubscriptionState]
     @AppStorage("voiceResponsesEnabled") private var voiceResponsesEnabled = true
     @AppStorage("arLabelsEnabled") private var arLabelsEnabled = true
-    @AppStorage("maintenanceNotificationsEnabled") private var notificationsEnabled = true
+    @AppStorage("maintenanceNotificationsEnabled") private var notificationsEnabled = false
     @State private var showingDeleteConfirmation = false
 
+    @AppStorage("language") var language = ""
     var body: some View {
         List {
             Section {
+                Picker("Language", selection: $language) {
+                    Text("System").tag("")
+                    ForEach(InspectionCopy.translations.keys.sorted(), id: \.self) { key in
+                        Text(Locale(identifier: key).localizedString(forIdentifier: key) ?? key).tag(key)
+                    }
+                }
                 NavigationLink(value: AppRoute.paywall) {
                     SettingsRow(title: "Subscription", subtitle: subscriptionStore.activePlan.displayName, icon: "creditcard")
                 }
                 Toggle(isOn: $voiceResponsesEnabled) {
                     SettingsRow(title: "Voice responses", subtitle: "Speech playback and transcripts", icon: "speaker.wave.2")
                 }
-                Toggle(isOn: $arLabelsEnabled) {
-                    SettingsRow(title: "AR labels", subtitle: "Animated arrows, labels, and step overlays", icon: "arkit")
-                }
                 Toggle(isOn: $notificationsEnabled) {
                     SettingsRow(title: "Notifications", subtitle: "Maintenance reminders", icon: "bell.badge")
+                }
+                .onChange(of: notificationsEnabled) {
+                    Task {
+                        let scheduler = NotificationScheduler()
+                        if notificationsEnabled {
+                            await scheduler.requestAuthorization()
+                            for task in tasks where !task.completed { await scheduler.scheduleReminder(for: task) }
+                        } else {
+                            UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+                        }
+                    }
                 }
             } header: {
                 Text("Preferences")
@@ -38,7 +54,7 @@ struct SettingsView: View {
 
             Section {
                 NavigationLink(value: AppRoute.portfolio) {
-                    SettingsRow(title: "Property portfolio", subtitle: "Landlord and multi-property placeholder", icon: "building.2")
+                    SettingsRow(title: "Property portfolio", subtitle: "Appliances grouped by property", icon: "building.2")
                 }
                 NavigationLink(value: AppRoute.reports) {
                     SettingsRow(title: "PDF reports", subtitle: "Export maintenance logs", icon: "doc.richtext")
@@ -90,7 +106,7 @@ struct SettingsView: View {
         reports.forEach { modelContext.delete($0) }
         subscriptionStates.forEach { modelContext.delete($0) }
         try? modelContext.save()
-        subscriptionStore.resetLocalSubscriptionState()
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
     }
 }
 

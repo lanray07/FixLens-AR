@@ -11,6 +11,9 @@ final class NotificationScheduler {
     }
 
     func scheduleReminder(for task: MaintenanceTask) async {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [task.id.uuidString])
+        guard !task.completed, task.dueDate > Date.now, UserDefaults.standard.bool(forKey: "maintenanceNotificationsEnabled") else { return }
         let content = UNMutableNotificationContent()
         content.title = "Maintenance due"
         content.body = task.title

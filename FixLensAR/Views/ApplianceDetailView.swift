@@ -20,6 +20,10 @@ struct ApplianceDetailView: View {
         scans.filter { $0.applianceId == applianceID }
     }
 
+    @State private var note = ""
+    @State private var component = ""
+    @State private var failure = ""
+    @Environment(\.locale) private var locale
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
@@ -31,7 +35,7 @@ struct ApplianceDetailView: View {
                                     .font(.title2.weight(.bold))
                                     .foregroundStyle(.white)
                                 Spacer()
-                                HealthScoreRing(score: appliance.healthScore, size: 76)
+
                             }
 
                             Text(appliance.modelPlaceholder)
@@ -50,6 +54,25 @@ struct ApplianceDetailView: View {
                         }
                     }
 
+                    let copy = InspectionCopy(locale)
+                    VStack(alignment: .leading) {
+                        SectionHeader(title: copy.check, icon: "list.clipboard")
+                        Picker(copy.check, selection: $component) {
+                            Text(copy.device).tag("")
+                            ForEach(appliance.applianceType.maintenanceComponents, id: \.self) { Text($0).tag($0) }
+                        }
+                        TextField("Observation or display code", text: $note, axis: .vertical).textFieldStyle(.roundedBorder)
+                        Button(copy.save) {
+                            let entry = MaintenanceTask(applianceId: applianceID,
+                                title: [component, String(note.prefix(400))].filter { !$0.isEmpty }.joined(separator: " · "),
+                                dueDate: .now, completed: true, completedAt: .now, category: "Observation")
+                            modelContext.insert(entry)
+                            appliance.lastMaintenanceAt = .now
+                            do { try modelContext.save(); note = ""; failure = "" }
+                            catch { modelContext.rollback(); failure = error.localizedDescription }
+                        }.disabled(note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        if !failure.isEmpty { Text(failure) }
+                    }
                     SafetyBanner(title: "Appliance safety", warnings: SafetyPolicy.warnings(for: appliance.applianceType))
 
                     VStack(alignment: .leading, spacing: 12) {
@@ -57,23 +80,21 @@ struct ApplianceDetailView: View {
                         if applianceTasks.isEmpty {
                             EmptyStateView(title: "No tasks", message: "Scanner recommendations and guides will create tasks here.", systemImage: "checklist")
                         } else {
-                            ForEach(applianceTasks) { task in
+                            ForEach(applianceTasks.filter { $0.category != "Observation" }) { task in
                                 MaintenanceTaskCard(task: task) {
                                     task.completed.toggle()
                                     task.completedAt = task.completed ? .now : nil
                                     try? modelContext.save()
+                                    Task { await NotificationScheduler().scheduleReminder(for: task) }
                                 }
                             }
                         }
                     }
 
                     VStack(alignment: .leading, spacing: 12) {
-                        SectionHeader(title: "Recent scans", icon: "clock.arrow.circlepath")
-                        ForEach(applianceScans.prefix(5)) { scan in
-                            ReportPreviewView(title: scan.applianceType.displayName, rows: scan.identifiedComponents + [
-                                "Confidence \(Int(scan.confidence * 100))%",
-                                scan.createdAt.formatted(date: .abbreviated, time: .shortened)
-                            ])
+                        SectionHeader(title: copy.history, icon: "clock.arrow.circlepath")
+                        ForEach(applianceTasks.reversed().filter { $0.category == "Observation" }) { entry in
+                            ReportPreviewView(title: entry.createdAt.formatted(), rows: [entry.title])
                         }
                     }
                 } else {
