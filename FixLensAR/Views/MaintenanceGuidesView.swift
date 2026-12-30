@@ -8,17 +8,17 @@ struct MaintenanceGuidesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "Maintenance Guides",
-                    subtitle: "Step-by-step guidance stays routine, cautious, and homeowner-friendly.",
+                    title: tr("Maintenance Guides"),
+                    subtitle: tr("Step-by-step guidance stays routine, cautious, and homeowner-friendly."),
                     icon: "list.clipboard"
                 )
 
                 GlassCard {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Appliance")
+                        Text(tr("Appliance"))
                             .font(.headline.weight(.semibold))
                             .foregroundStyle(.white)
-                        Picker("Appliance", selection: $viewModel.selectedType) {
+                        Picker(tr("Appliance"), selection: $viewModel.selectedType) {
                             ForEach(ApplianceType.allCases.filter { $0 != .unknown }) { type in
                                 Label(type.displayName, systemImage: type.symbolName).tag(type)
                             }
@@ -29,7 +29,7 @@ struct MaintenanceGuidesView: View {
                 }
 
                 if viewModel.isLoading {
-                    LoadingStateView(title: "Generating maintenance guides")
+                    LoadingStateView(title: tr("Generating maintenance guides"))
                 }
 
                 if let errorMessage = viewModel.errorMessage {
@@ -43,7 +43,7 @@ struct MaintenanceGuidesView: View {
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Guides")
+        .navigationTitle(tr("Guides"))
         .task(id: viewModel.selectedType) {
             await viewModel.load(service: services.maintenanceGuides)
         }
@@ -61,7 +61,7 @@ private struct MaintenanceGuideDetailCard: View {
                         Text(guide.title)
                             .font(.title3.weight(.bold))
                             .foregroundStyle(.white)
-                        Text("\(guide.estimatedTimeMinutes) min • \(guide.difficulty.rawValue)")
+                        Text(Duration.seconds(guide.estimatedTimeMinutes * 60).formatted(.units(allowed: [.minutes]).locale(AppLanguage.locale)) + " · " + tr(guide.difficulty.rawValue))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(FixLensTheme.emerald)
                     }
@@ -72,7 +72,7 @@ private struct MaintenanceGuideDetailCard: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Required tools")
+                    Text(tr("Required tools"))
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(.white)
                     Text(guide.requiredTools.joined(separator: " • "))
@@ -95,7 +95,7 @@ private struct MaintenanceGuideDetailCard: View {
                     }
                 }
 
-                SafetyBanner(title: "Guide safety notes", warnings: guide.safetyWarnings)
+                SafetyBanner(title: tr("Guide safety notes"), warnings: guide.safetyWarnings)
             }
         }
     }

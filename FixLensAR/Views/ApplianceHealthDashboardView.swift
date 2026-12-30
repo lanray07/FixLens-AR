@@ -13,15 +13,15 @@ struct ApplianceHealthDashboardView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "Appliance Health",
-                    subtitle: "Maintenance frequency, service reminders, age, health score, and risk signals.",
+                    title: tr("Appliance Health"),
+                    subtitle: tr("Maintenance frequency, service reminders, age, health score, and risk signals."),
                     icon: "waveform.path.ecg.rectangle"
                 )
 
                 if appliances.isEmpty {
-                    EmptyStateView(title: "No health data", message: "Scan appliances to build a maintenance health profile.", systemImage: "heart.text.square")
+                    EmptyStateView(title: tr("No health data"), message: tr("Scan appliances to build a maintenance health profile."), systemImage: "heart.text.square")
                 } else {
-                    AnalyticsChartCard(data: healthData, title: "Health score by appliance")
+                    AnalyticsChartCard(data: healthData, title: tr("Health score by appliance"))
 
                     ForEach(appliances) { appliance in
                         GlassCard {
@@ -35,7 +35,7 @@ struct ApplianceHealthDashboardView: View {
                                 }
 
                                 let relatedTasks = tasks.filter { $0.applianceId == appliance.id }
-                                MetricPill(title: "Maintenance records", value: "\(relatedTasks.count)", icon: "folder.badge.gearshape", tint: FixLensTheme.emerald)
+                                MetricPill(title: tr("Maintenance records"), value: "\(relatedTasks.count)", icon: "folder.badge.gearshape", tint: FixLensTheme.emerald)
 
                                 Text(SafetyPolicy.safeActionSummary(for: appliance.applianceType))
                                     .font(.caption)
@@ -48,6 +48,6 @@ struct ApplianceHealthDashboardView: View {
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Health")
+        .navigationTitle(tr("Health"))
     }
 }

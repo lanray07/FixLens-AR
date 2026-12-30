@@ -13,15 +13,23 @@ struct PropertyPortfolioView: View {
                 NavigationLink("Property Pro", value: AppRoute.paywall)
             }
             NavigationLink(copy.add, value: AppRoute.scanner)
+            if !groups.isEmpty { Text("Property Pro").font(.headline).foregroundStyle(.mint) }
             ForEach(groups.keys.sorted(), id: \.self) { key in
-                Section(key.isEmpty ? copy.device : key) {
+                Section(key.isEmpty ? copy.device : copy.site + " · " + key) {
                     ForEach(groups[key] ?? []) { item in
                         NavigationLink(value: AppRoute.appliance(item.id)) {
-                            Label(item.modelPlaceholder, systemImage: item.applianceType.symbolName)
+                            Label {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text(copy.name(item.applianceType)).font(.headline)
+                                    Text(item.modelPlaceholder).font(.subheadline).foregroundStyle(.secondary)
+                                }.padding(.vertical, 8)
+                            } icon: {
+                                Image(systemName: item.applianceType.symbolName).font(.title2).foregroundStyle(.mint)
+                            }
                         }
                     }
                 }
             }
-        }.navigationTitle(copy.site)
+        }.navigationTitle(copy.site + " · " + copy.device)
     }
 }

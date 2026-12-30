@@ -14,27 +14,27 @@ struct OnboardingView: View {
                     Text("FixLens AR")
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
-                    Text("Start your appliance log.")
+                    Text(tr("Start your appliance log."))
                         .font(.title3.weight(.medium))
                         .foregroundStyle(FixLensTheme.secondaryText)
-                    Text("Read model labels, record observations and plan checks.")
+                    Text(tr("Read model labels, record observations and plan checks."))
                         .font(.headline)
                         .foregroundStyle(FixLensTheme.emerald)
                 }
                 .padding(.top, 36)
 
-                SafetyBanner(title: "Safety-first guidance", warnings: [
+                SafetyBanner(title: tr("Safety-first guidance"), warnings: [
                     SafetyPolicy.educationalDisclaimer,
                     SafetyPolicy.professionalEscalation
                 ])
 
                 GlassCard {
                     VStack(alignment: .leading, spacing: 18) {
-                        SectionHeader(title: "Your role", subtitle: "FixLens builds the dashboard around how you care for property.", icon: "person.crop.circle.badge.checkmark")
+                        SectionHeader(title: tr("Your role"), subtitle: tr("FixLens builds the dashboard around how you care for property."), icon: "person.crop.circle.badge.checkmark")
                         LazyVGrid(columns: columns, spacing: 10) {
                             ForEach(UserRole.allCases) { role in
                                 SelectableOptionButton(
-                                    title: role.rawValue,
+                                    title: tr(role.rawValue),
                                     isSelected: viewModel.selectedRole == role
                                 ) {
                                     viewModel.selectedRole = role
@@ -46,10 +46,10 @@ struct OnboardingView: View {
 
                 GlassCard {
                     VStack(alignment: .leading, spacing: 18) {
-                        SectionHeader(title: "Property profile", subtitle: "Set the maintenance rhythm for this home.", icon: "building.2")
-                        Picker("Property type", selection: $viewModel.selectedPropertyType) {
+                        SectionHeader(title: tr("Property profile"), subtitle: tr("Set the maintenance rhythm for this home."), icon: "building.2")
+                        Picker(tr("Property type"), selection: $viewModel.selectedPropertyType) {
                             ForEach(PropertyType.allCases) { type in
-                                Text(type.rawValue).tag(type)
+                                Text(tr(type.rawValue)).tag(type)
                             }
                         }
                         .pickerStyle(.menu)
@@ -57,7 +57,7 @@ struct OnboardingView: View {
 
                         Stepper(value: $viewModel.applianceCount, in: 1...80) {
                             HStack {
-                                Text("Appliances")
+                                Text(tr("Appliances"))
                                     .foregroundStyle(.white)
                                 Spacer()
                                 Text("\(viewModel.applianceCount)")
@@ -70,11 +70,11 @@ struct OnboardingView: View {
 
                 GlassCard {
                     VStack(alignment: .leading, spacing: 18) {
-                        SectionHeader(title: "Maintenance goals", subtitle: "Choose what FixLens should optimize for.", icon: "scope")
+                        SectionHeader(title: tr("Maintenance goals"), subtitle: tr("Choose what FixLens should optimize for."), icon: "scope")
                         LazyVGrid(columns: columns, spacing: 10) {
                             ForEach(MaintenanceGoal.allCases) { goal in
                                 SelectableOptionButton(
-                                    title: goal.rawValue,
+                                    title: tr(goal.rawValue),
                                     isSelected: viewModel.selectedGoals.contains(goal)
                                 ) {
                                     viewModel.toggleGoal(goal)
@@ -84,7 +84,7 @@ struct OnboardingView: View {
                     }
                 }
 
-                PrimaryActionButton(title: "Generate Home Profile", systemImage: "sparkles") {
+                PrimaryActionButton(title: tr("Generate Home Profile"), systemImage: "sparkles") {
                     viewModel.complete(context: modelContext)
                 }
                 .padding(.bottom, 32)

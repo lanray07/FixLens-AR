@@ -14,22 +14,22 @@ struct ReportsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "PDF Reports",
-                    subtitle: "Export appliance reports, maintenance history, property summaries, and service logs.",
+                    title: tr("PDF Reports"),
+                    subtitle: tr("Export appliance reports, maintenance history, property summaries, and service logs."),
                     icon: "doc.richtext"
                 )
 
-                ReportPreviewView(title: "Preview", rows: [
-                    "\(appliances.count) appliances",
-                    "\(tasks.filter { !$0.completed }.count) open tasks",
-                    "\(reports.count) generated reports",
+                ReportPreviewView(title: tr("Preview"), rows: [
+                    tr("Appliances") + " · \(appliances.count)",
+                    tr("Open tasks") + " · \(tasks.filter { !$0.completed }.count)",
+                    tr("Generated reports") + " · \(reports.count)",
                     SafetyPolicy.educationalDisclaimer
                 ])
 
                 if !store.isPro {
                     NavigationLink("FixLens Pro", value: AppRoute.paywall)
                 } else {
-                PrimaryActionButton(title: "Export Property Report", systemImage: "square.and.arrow.up", isLoading: viewModel.isExporting) {
+                PrimaryActionButton(title: tr("Export Property Report"), systemImage: "square.and.arrow.up", isLoading: viewModel.isExporting) {
                     viewModel.export(appliances: appliances, tasks: tasks, context: modelContext, pdfService: services.pdfReports)
                 }
 
@@ -39,14 +39,14 @@ struct ReportsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionHeader(title: "Recent reports")
+                    SectionHeader(title: tr("Recent reports"))
                     if reports.isEmpty {
-                        EmptyStateView(title: "No reports yet", message: "Export a report to create your first service log.", systemImage: "doc.badge.plus")
+                        EmptyStateView(title: tr("No reports yet"), message: tr("Export a report to create your first service log."), systemImage: "doc.badge.plus")
                     } else {
                         ForEach(reports) { report in
-                            ReportPreviewView(title: report.reportType, rows: [
-                                report.createdAt.formatted(date: .abbreviated, time: .shortened),
-                                report.generatedFilePath ?? "Stored in FixLens AR"
+                            ReportPreviewView(title: tr(report.reportType), rows: [
+                                report.createdAt.localTimestamp,
+                                tr("Stored in FixLens AR")
                             ])
                         }
                     }
@@ -55,7 +55,7 @@ struct ReportsView: View {
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Reports")
+        .navigationTitle(tr("Reports"))
         .sheet(item: $viewModel.sharePayload) { payload in
             ShareSheet(activityItems: [payload.url])
         }

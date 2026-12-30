@@ -15,7 +15,7 @@ final class NotificationScheduler {
         center.removePendingNotificationRequests(withIdentifiers: [task.id.uuidString])
         guard !task.completed, task.dueDate > Date.now, UserDefaults.standard.bool(forKey: "maintenanceNotificationsEnabled") else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Maintenance due"
+        content.title = tr("Maintenance due")
         content.body = task.title
         content.sound = .default
 

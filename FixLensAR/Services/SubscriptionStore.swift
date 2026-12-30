@@ -30,10 +30,10 @@ final class SubscriptionStore: ObservableObject {
             lastErrorMessage = nil
             products = try await Product.products(for: Array(productIDs.keys))
             if products.isEmpty {
-                lastErrorMessage = "Subscriptions are currently unavailable. Please try again later."
+                lastErrorMessage = tr("Subscriptions are currently unavailable. Please try again later.")
             }
         } catch {
-            lastErrorMessage = "Subscriptions are currently unavailable. Please try again later."
+            lastErrorMessage = tr("Subscriptions are currently unavailable. Please try again later.")
             products = []
         }
     }
@@ -48,7 +48,7 @@ final class SubscriptionStore: ObservableObject {
             switch result {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    lastErrorMessage = "Purchase could not be verified."
+                    lastErrorMessage = tr("Purchase could not be verified.")
                     return
                 }
                 activePlan = productIDs[transaction.productID] ?? .free
@@ -73,10 +73,10 @@ final class SubscriptionStore: ObservableObject {
             await refreshPurchasedProducts()
 
             if activePlan == .free {
-                lastErrorMessage = "No active subscription was found for this Apple ID."
+                lastErrorMessage = tr("No active subscription was found for this Apple ID.")
             }
         } catch {
-            lastErrorMessage = "Unable to restore purchases. \(error.localizedDescription)"
+            lastErrorMessage = error.localizedDescription
         }
     }
 

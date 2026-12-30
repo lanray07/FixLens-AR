@@ -43,7 +43,7 @@ struct ApplianceDetailView: View {
                                 .foregroundStyle(FixLensTheme.secondaryText)
 
                             NavigationLink(value: AppRoute.arGuide(appliance.applianceType)) {
-                                Label("Visualize AR maintenance steps", systemImage: "arkit")
+                                Label(tr("Visualize AR maintenance steps"), systemImage: "arkit")
                                     .font(.headline.weight(.semibold))
                                     .foregroundStyle(.black)
                                     .frame(maxWidth: .infinity)
@@ -61,7 +61,7 @@ struct ApplianceDetailView: View {
                             Text(copy.device).tag("")
                             ForEach(appliance.applianceType.maintenanceComponents, id: \.self) { Text($0).tag($0) }
                         }
-                        TextField("Observation or display code", text: $note, axis: .vertical).textFieldStyle(.roundedBorder)
+                        TextField(tr("Observation or display code"), text: $note, axis: .vertical).textFieldStyle(.roundedBorder)
                         Button(copy.save) {
                             let entry = MaintenanceTask(applianceId: applianceID,
                                 title: [component, String(note.prefix(400))].filter { !$0.isEmpty }.joined(separator: " · "),
@@ -73,12 +73,12 @@ struct ApplianceDetailView: View {
                         }.disabled(note.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         if !failure.isEmpty { Text(failure) }
                     }
-                    SafetyBanner(title: "Appliance safety", warnings: SafetyPolicy.warnings(for: appliance.applianceType))
+                    SafetyBanner(title: tr("Appliance safety"), warnings: SafetyPolicy.warnings(for: appliance.applianceType))
 
                     VStack(alignment: .leading, spacing: 12) {
-                        SectionHeader(title: "Maintenance tasks", icon: "checklist")
+                        SectionHeader(title: tr("Maintenance tasks"), icon: "checklist")
                         if applianceTasks.isEmpty {
-                            EmptyStateView(title: "No tasks", message: "Scanner recommendations and guides will create tasks here.", systemImage: "checklist")
+                            EmptyStateView(title: tr("No tasks"), message: tr("No open tasks"), systemImage: "checklist")
                         } else {
                             ForEach(applianceTasks.filter { $0.category != "Observation" }) { task in
                                 MaintenanceTaskCard(task: task) {
@@ -94,16 +94,16 @@ struct ApplianceDetailView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         SectionHeader(title: copy.history, icon: "clock.arrow.circlepath")
                         ForEach(applianceTasks.reversed().filter { $0.category == "Observation" }) { entry in
-                            ReportPreviewView(title: entry.createdAt.formatted(), rows: [entry.title])
+                            ReportPreviewView(title: entry.createdAt.localTimestamp, rows: [entry.title])
                         }
                     }
                 } else {
-                    EmptyStateView(title: "Appliance not found", message: "This appliance record may have been deleted.", systemImage: "exclamationmark.magnifyingglass")
+                    EmptyStateView(title: tr("Appliance not found"), message: tr("This appliance record may have been deleted."), systemImage: "exclamationmark.magnifyingglass")
                 }
             }
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Appliance")
+        .navigationTitle(tr("Appliance"))
     }
 }

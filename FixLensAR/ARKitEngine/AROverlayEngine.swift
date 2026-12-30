@@ -6,7 +6,7 @@ import UIKit
 @MainActor
 final class AROverlayEngine: NSObject, ObservableObject {
     @Published var instructionSteps: [ARInstructionStep] = []
-    @Published var trackingState = "Move the camera toward the appliance"
+    @Published var trackingState = tr("Move the camera toward the appliance")
     @Published var isARSupported = ARWorldTrackingConfiguration.isSupported
 
     @Published var selected = 0
@@ -15,18 +15,18 @@ final class AROverlayEngine: NSObject, ObservableObject {
     func configure(_ view: ARView, type: ApplianceType) {
         instructionSteps = ComponentLabelingEngine().steps(for: type)
         pins.removeAll()
-        guard isARSupported else { trackingState = "AR unavailable"; return }
+        guard isARSupported else { trackingState = tr("AR unavailable"); return }
         let config = ARWorldTrackingConfiguration()
         config.planeDetection = [.horizontal, .vertical]
         view.session.run(config)
-        trackingState = "Choose a component and tap its visible location"
+        trackingState = tr("Choose a component and tap its visible location")
         view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(place(_:))))
     }
 
     @objc private func place(_ tap: UITapGestureRecognizer) {
         guard let view = tap.view as? ARView, instructionSteps.indices.contains(selected) else { return }
         guard let hit = view.raycast(from: tap.location(in: view), allowing: .existingPlaneGeometry, alignment: .any).first else {
-            trackingState = "Move slowly until a flat surface is detected"
+            trackingState = tr("Move slowly until a flat surface is detected")
             return
         }
         let step = instructionSteps[selected]
@@ -50,9 +50,9 @@ final class AROverlayEngine: NSObject, ObservableObject {
 final class ApplianceTrackingEngine {
     func trackingHint(for applianceType: ApplianceType) -> String {
         if applianceType.isHighRisk {
-            return "Keep distance and scan external labels, controls, and warning indicators only."
+            return tr("Keep distance and scan external labels, controls, and warning indicators only.")
         }
-        return "Pins mark your selections. Confirm each location using the model manual."
+        return tr("Pins mark your selections. Confirm each location using the model manual.")
     }
 }
 
@@ -71,8 +71,8 @@ final class ComponentLabelingEngine {
 
     private func detail(for component: String, applianceType: ApplianceType) -> String {
         if applianceType.isHighRisk {
-            return "Identify this external area only. Stop before covers, sealed parts, gas, electrical, or high-voltage components."
+            return tr("Identify this external area only. Stop before covers, sealed parts, gas, electrical, or high-voltage components.")
         }
-        return "Inspect this area for debris, wear, warning indicators, or cleaning needs approved by the manufacturer."
+        return tr("Inspect this area for debris, wear, warning indicators, or cleaning needs approved by the manufacturer.")
     }
 }

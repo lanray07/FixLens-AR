@@ -29,15 +29,15 @@ enum AppTab: String, CaseIterable, Identifiable {
     var label: some View {
         switch self {
         case .dashboard:
-            Label("Home", systemImage: "house.and.flag")
+            Label(tr("Home"), systemImage: "house.and.flag")
         case .scan:
-            Label("Scan", systemImage: "camera.viewfinder")
+            Label(tr("Scan"), systemImage: "camera.viewfinder")
         case .arGuide:
             Label("AR", systemImage: "arkit")
         case .voice:
-            Label("Voice", systemImage: "waveform")
+            Label(tr("Voice"), systemImage: "waveform")
         case .settings:
-            Label("Settings", systemImage: "gearshape")
+            Label(tr("Settings"), systemImage: "gearshape")
         }
     }
 }

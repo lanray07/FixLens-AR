@@ -18,29 +18,28 @@ struct MaintenanceCalendarView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "Maintenance Calendar",
-                    subtitle: "Boiler checks, filter changes, seasonal tasks, inspections, and reminders.",
+                    title: InspectionCopy(AppLanguage.locale).headline,
                     icon: "calendar"
                 )
 
                 if tasks.isEmpty {
-                    EmptyStateView(title: "No scheduled tasks", message: "Scan an appliance or create a maintenance guide to seed reminders.", systemImage: "calendar.badge.plus")
+                    EmptyStateView(title: tr("No scheduled tasks"), message: tr("Scan an appliance to create your first maintenance profile."), systemImage: "calendar.badge.plus")
                 } else {
-                    taskSection(title: "Upcoming", tasks: upcoming)
-                    taskSection(title: "Completed", tasks: completed)
+                    taskSection(title: tr("Upcoming"), tasks: upcoming)
+                    taskSection(title: tr("Completed"), tasks: completed)
                 }
             }
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Calendar")
+        .navigationTitle(tr("Calendar"))
     }
 
     private func taskSection(title: String, tasks: [MaintenanceTask]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: title)
             if tasks.isEmpty {
-                EmptyStateView(title: "Nothing here", message: "Tasks will appear as your maintenance plan evolves.", systemImage: "checkmark.circle")
+                EmptyStateView(title: tr("Nothing here"), message: tr("Tasks will appear as your maintenance plan evolves."), systemImage: "checkmark.circle")
             } else {
                 ForEach(tasks) { task in
                     MaintenanceTaskCard(task: task) {

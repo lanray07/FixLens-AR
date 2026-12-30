@@ -25,18 +25,18 @@ struct DashboardView: View {
                 }
 
                 LazyVGrid(columns: columns, spacing: 12) {
-                    MetricPill(title: "Appliances", value: "\(appliances.count)", icon: "shippingbox", tint: FixLensTheme.electricBlue)
-                    MetricPill(title: "Completed", value: "\(tasks.count - openTasks.count)", icon: "waveform.path.ecg", tint: FixLensTheme.emerald)
-                    MetricPill(title: "Open Tasks", value: "\(openTasks.count)", icon: "calendar.badge.clock", tint: FixLensTheme.warning)
-                    MetricPill(title: "Properties", value: "\(Set(appliances.compactMap(\.propertyName).filter { !$0.isEmpty }).count)", icon: "viewfinder", tint: .cyan)
+                    MetricPill(title: tr("Appliances"), value: "\(appliances.count)", icon: "shippingbox", tint: FixLensTheme.electricBlue)
+                    MetricPill(title: tr("Completed"), value: "\(tasks.count - openTasks.count)", icon: "waveform.path.ecg", tint: FixLensTheme.emerald)
+                    MetricPill(title: tr("Open Tasks"), value: "\(openTasks.count)", icon: "calendar.badge.clock", tint: FixLensTheme.warning)
+                    MetricPill(title: tr("Properties"), value: "\(Set(appliances.compactMap(\.propertyName).filter { !$0.isEmpty }).count)", icon: "viewfinder", tint: .cyan)
                 }
 
                 quickActions
 
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionHeader(title: "Appliances", subtitle: "Select a record to log an inspection.", icon: "sensor.tag.radiowaves.forward")
+                    SectionHeader(title: tr("Appliances"), subtitle: tr("Select a record to log an inspection."), icon: "sensor.tag.radiowaves.forward")
                     if appliances.isEmpty {
-                        EmptyStateView(title: "No appliances yet", message: "Scan an appliance to create your first maintenance profile.", systemImage: "camera.viewfinder")
+                        EmptyStateView(title: tr("No appliances yet"), message: tr("Scan an appliance to create your first maintenance profile."), systemImage: "camera.viewfinder")
                     } else {
                         ForEach(appliances) { appliance in
                             NavigationLink(value: AppRoute.appliance(appliance.id)) {
@@ -48,11 +48,11 @@ struct DashboardView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 12) {
-                    SectionHeader(title: "Upcoming checks", subtitle: "Based on your open tasks.", icon: "brain.head.profile")
+                    SectionHeader(title: tr("Upcoming checks"), subtitle: tr("Based on your open tasks."), icon: "brain.head.profile")
                     if viewModel.isLoadingInsights {
-                        LoadingStateView(title: "Analyzing appliance health")
+                        LoadingStateView(title: tr("Maintenance checks"))
                     } else if viewModel.insights.isEmpty {
-                        EmptyStateView(title: "Insights are warming up", message: "Add appliances and maintenance tasks to generate risk signals.", systemImage: "sparkles")
+                        EmptyStateView(title: tr("No open tasks"), message: tr("Scan a model label or enter it manually."), systemImage: "sparkles")
                     } else {
                         ForEach(Array(viewModel.insights.prefix(3))) { insight in
                             InsightRow(insight: insight)
@@ -71,13 +71,13 @@ struct DashboardView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Inspection log")
+            Text(tr("Inspection log"))
                 .font(.system(size: 34, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
-            Text("Scan appliances, visualize safe maintenance steps, and keep your property records clean.")
+            Text(tr("Scan labels, plan checks and record observations for each appliance."))
                 .font(.subheadline)
                 .foregroundStyle(FixLensTheme.secondaryText)
-            Text("Subscription: \(subscriptionStore.activePlan.displayName)")
+            Text(tr("Subscription") + " · " + subscriptionStore.activePlan.displayName)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(subscriptionStore.isPro ? FixLensTheme.emerald : FixLensTheme.warning)
         }
@@ -85,16 +85,16 @@ struct DashboardView: View {
 
     private var quickActions: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SectionHeader(title: "Quick actions", icon: "bolt.circle")
+            SectionHeader(title: tr("Quick actions"), icon: "bolt.circle")
             LazyVGrid(columns: columns, spacing: 12) {
-                QuickActionTile(title: "Scan Appliance", icon: "camera.viewfinder", route: .scanner)
-                QuickActionTile(title: "AR Guide", icon: "arkit", route: .arGuide(.washingMachine))
-                QuickActionTile(title: "Maintenance Check", icon: "checklist", route: .guides)
-                QuickActionTile(title: "Inventory", icon: "clock.arrow.circlepath", route: .portfolio)
-                QuickActionTile(title: "Troubleshoot", icon: "wrench.and.screwdriver", route: .troubleshooter)
-                QuickActionTile(title: "Calendar", icon: "calendar", route: .calendar)
-                QuickActionTile(title: "Display code", icon: "text.viewfinder", route: .errorScanner)
-                QuickActionTile(title: "Voice Assistant", icon: "waveform", route: .voice)
+                QuickActionTile(title: tr("Scan Appliance"), icon: "camera.viewfinder", route: .scanner)
+                QuickActionTile(title: tr("AR Guide"), icon: "arkit", route: .arGuide(.washingMachine))
+                QuickActionTile(title: tr("Maintenance Check"), icon: "checklist", route: .guides)
+                QuickActionTile(title: tr("Inventory"), icon: "clock.arrow.circlepath", route: .portfolio)
+                QuickActionTile(title: tr("Troubleshoot"), icon: "wrench.and.screwdriver", route: .troubleshooter)
+                QuickActionTile(title: tr("Calendar"), icon: "calendar", route: .calendar)
+                QuickActionTile(title: tr("Display code"), icon: "text.viewfinder", route: .errorScanner)
+                QuickActionTile(title: tr("Read next check"), icon: "waveform", route: .voice)
             }
         }
     }

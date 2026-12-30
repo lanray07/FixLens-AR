@@ -22,20 +22,20 @@ struct SettingsView: View {
     var body: some View {
         List {
             Section {
-                Picker("Language", selection: $language) {
-                    Text("System").tag("")
-                    ForEach(InspectionCopy.translations.keys.sorted(), id: \.self) { key in
+                Picker(tr("Language"), selection: $language) {
+                    Text(tr("System")).tag("")
+                    ForEach(AppLanguage.choices, id: \.self) { key in
                         Text(Locale(identifier: key).localizedString(forIdentifier: key) ?? key).tag(key)
                     }
                 }
                 NavigationLink(value: AppRoute.paywall) {
-                    SettingsRow(title: "Subscription", subtitle: subscriptionStore.activePlan.displayName, icon: "creditcard")
+                    SettingsRow(title: tr("Subscription"), subtitle: subscriptionStore.activePlan.displayName, icon: "creditcard")
                 }
                 Toggle(isOn: $voiceResponsesEnabled) {
-                    SettingsRow(title: "Voice responses", subtitle: "Speech playback and transcripts", icon: "speaker.wave.2")
+                    SettingsRow(title: tr("Voice responses"), subtitle: tr("Voice playback"), icon: "speaker.wave.2")
                 }
                 Toggle(isOn: $notificationsEnabled) {
-                    SettingsRow(title: "Notifications", subtitle: "Maintenance reminders", icon: "bell.badge")
+                    SettingsRow(title: tr("Notifications"), subtitle: tr("Maintenance reminders"), icon: "bell.badge")
                 }
                 .onChange(of: notificationsEnabled) {
                     Task {
@@ -49,50 +49,50 @@ struct SettingsView: View {
                     }
                 }
             } header: {
-                Text("Preferences")
+                Text(tr("Preferences"))
             }
 
             Section {
                 NavigationLink(value: AppRoute.portfolio) {
-                    SettingsRow(title: "Property portfolio", subtitle: "Appliances grouped by property", icon: "building.2")
+                    SettingsRow(title: tr("Property portfolio"), subtitle: tr("Appliances grouped by property"), icon: "building.2")
                 }
                 NavigationLink(value: AppRoute.reports) {
-                    SettingsRow(title: "PDF reports", subtitle: "Export maintenance logs", icon: "doc.richtext")
+                    SettingsRow(title: tr("PDF reports"), subtitle: tr("Export maintenance logs"), icon: "doc.richtext")
                 }
             } header: {
-                Text("Records")
+                Text(tr("Records"))
             }
 
             Section {
                 Link(destination: LegalLinks.privacyPolicyURL) {
-                    SettingsRow(title: "Privacy Policy", subtitle: "How FixLens AR handles app data", icon: "hand.raised")
+                    SettingsRow(title: tr("Privacy Policy"), subtitle: tr("How FixLens AR handles app data"), icon: "hand.raised")
                 }
                 Link(destination: LegalLinks.termsOfUseURL) {
-                    SettingsRow(title: "Terms of Use (EULA)", subtitle: "Apple standard licensed application agreement", icon: "doc.plaintext")
+                    SettingsRow(title: tr("Terms of Use (EULA)"), subtitle: tr("Apple standard licensed application agreement"), icon: "doc.plaintext")
                 }
-                SettingsRow(title: "Safety Disclaimer", subtitle: SafetyPolicy.educationalDisclaimer, icon: "exclamationmark.shield")
+                SettingsRow(title: tr("Safety Disclaimer"), subtitle: SafetyPolicy.educationalDisclaimer, icon: "exclamationmark.shield")
             } header: {
-                Text("Legal")
+                Text(tr("Legal"))
             }
 
             Section {
                 Button(role: .destructive) {
                     showingDeleteConfirmation = true
                 } label: {
-                    Label("Delete all data", systemImage: "trash")
+                    Label(tr("Delete all data"), systemImage: "trash")
                 }
             }
         }
         .scrollContentBackground(.hidden)
         .background(PremiumBackground())
-        .navigationTitle("Settings")
-        .confirmationDialog("Delete all FixLens AR data?", isPresented: $showingDeleteConfirmation, titleVisibility: .visible) {
-            Button("Delete all data", role: .destructive) {
+        .navigationTitle(tr("Settings"))
+        .confirmationDialog(tr("Delete all FixLens AR data?"), isPresented: $showingDeleteConfirmation, titleVisibility: .visible) {
+            Button(tr("Delete all data"), role: .destructive) {
                 deleteAllData()
             }
-            Button("Cancel", role: .cancel) {}
+            Button(tr("Cancel"), role: .cancel) {}
         } message: {
-            Text("This removes local profiles, appliances, scans, transcripts, reports, and subscription cache records.")
+            Text(tr("This removes local profiles, appliances, scans, transcripts, reports, and subscription cache records."))
         }
     }
 
@@ -126,7 +126,7 @@ private struct SettingsRow: View {
                 Text(subtitle)
                     .font(.caption)
                     .foregroundStyle(FixLensTheme.secondaryText)
-                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

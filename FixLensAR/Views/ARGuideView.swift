@@ -23,7 +23,7 @@ struct ARGuideView: View {
             }
             .padding(18)
         }
-        .navigationTitle("AR Guide")
+        .navigationTitle(tr("AR Guide"))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -51,10 +51,10 @@ struct ARGuideView: View {
     private var bottomOverlay: some View {
         VStack(alignment: .leading, spacing: 12) {
             if applianceType.isHighRisk {
-                SafetyBanner(title: "Stop before unsafe work", warnings: SafetyPolicy.warnings(for: applianceType))
+                SafetyBanner(title: tr("Stop before unsafe work"), warnings: SafetyPolicy.warnings(for: applianceType))
             }
 
-            Picker("Component", selection: $engine.selected) {
+            Picker(tr("Component"), selection: $engine.selected) {
                 ForEach(engine.instructionSteps.indices, id: \.self) { i in
                     Text(engine.instructionSteps[i].component).tag(i)
                 }

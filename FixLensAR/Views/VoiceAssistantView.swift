@@ -13,12 +13,12 @@ struct VoiceAssistantView: View {
         let copy = InspectionCopy(locale)
         List {
             Section {
-                Toggle("Read aloud", isOn: $enabled)
+                Toggle(tr("Read aloud"), isOn: $enabled)
                 TextField(copy.model, text: $search)
-            } footer: { Text("Type or use keyboard dictation to find a model. Tap the speaker to hear its next check.") }
+            } footer: { Text(tr("Type or use keyboard dictation to find a model. Tap the speaker to hear its next check.")) }
             ForEach(items.filter { search.isEmpty || $0.modelPlaceholder.localizedCaseInsensitiveContains(search) }) { item in
                 let next = tasks.first { $0.applianceId == item.id && !$0.completed }
-                let line = item.modelPlaceholder + " · " + (next.map { $0.title + " " + $0.dueDate.formatted(date: .long, time: .omitted) } ?? copy.history)
+                let line = item.modelPlaceholder + " · " + (next.map { $0.title + " " + $0.dueDate.localDate } ?? copy.history)
                 HStack {
                     NavigationLink(line, value: AppRoute.appliance(item.id))
                     if enabled {
@@ -28,7 +28,7 @@ struct VoiceAssistantView: View {
                             utterance.voice = AVSpeechSynthesisVoice(language: locale.identifier.replacingOccurrences(of: "_", with: "-"))
                             speaker.speak(utterance)
                         } label: { Image(systemName: "speaker.wave.2.fill") }
-                        .buttonStyle(.borderless).accessibilityLabel("Read aloud")
+                        .buttonStyle(.borderless).accessibilityLabel(tr("Read aloud"))
                     }
                 }
             }

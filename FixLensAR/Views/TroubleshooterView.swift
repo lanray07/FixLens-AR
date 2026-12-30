@@ -8,14 +8,14 @@ struct TroubleshooterView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "Symptom review",
-                    subtitle: "Cautious language, possible causes, and escalation advice.",
+                    title: tr("Symptom review"),
+                    subtitle: tr("Cautious language, possible causes, and escalation advice."),
                     icon: "wrench.adjustable"
                 )
 
                 GlassCard {
                     VStack(alignment: .leading, spacing: 14) {
-                        Picker("Appliance", selection: $viewModel.selectedType) {
+                        Picker(tr("Appliance"), selection: $viewModel.selectedType) {
                             ForEach(ApplianceType.allCases.filter { $0 != .unknown }) { type in
                                 Text(type.displayName).tag(type)
                             }
@@ -23,7 +23,7 @@ struct TroubleshooterView: View {
                         .pickerStyle(.menu)
                         .tint(.white)
 
-                        TextField("Error code, optional", text: $viewModel.errorCode)
+                        TextField(tr("Error code, optional"), text: $viewModel.errorCode)
                             .textInputAutocapitalization(.characters)
                             .foregroundStyle(.white)
                             .padding(12)
@@ -37,7 +37,7 @@ struct TroubleshooterView: View {
                             .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                             .overlay(alignment: .topLeading) {
                                 if viewModel.symptoms.isEmpty {
-                                    Text("Describe the symptom or attach notes...")
+                                    Text(tr("Describe the symptom or attach notes..."))
                                         .font(.subheadline)
                                         .foregroundStyle(.white.opacity(0.38))
                                         .padding(.horizontal, 16)
@@ -45,7 +45,7 @@ struct TroubleshooterView: View {
                                 }
                             }
 
-                        PrimaryActionButton(title: "Analyze Safely", systemImage: "brain.head.profile", isLoading: viewModel.isLoading) {
+                        PrimaryActionButton(title: tr("Analyze Safely"), systemImage: "brain.head.profile", isLoading: viewModel.isLoading) {
                             Task {
                                 await viewModel.troubleshoot(service: services.troubleshooting)
                             }
@@ -60,13 +60,13 @@ struct TroubleshooterView: View {
                 if let result = viewModel.result {
                     TroubleshootingResultView(result: result)
                 } else {
-                    SafetyBanner(title: "Troubleshooting limits", warnings: SafetyPolicy.warnings(for: viewModel.selectedType))
+                    SafetyBanner(title: tr("Troubleshooting limits"), warnings: SafetyPolicy.warnings(for: viewModel.selectedType))
                 }
             }
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Troubleshoot")
+        .navigationTitle(tr("Troubleshoot"))
     }
 }
 
@@ -81,7 +81,7 @@ private struct TroubleshootingResultView: View {
                         .font(.headline.weight(.semibold))
                         .foregroundStyle(.white)
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Possible causes")
+                        Text(tr("Possible causes"))
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.white)
                         ForEach(result.possibleCauses, id: \.self) { cause in
@@ -91,7 +91,7 @@ private struct TroubleshootingResultView: View {
                         }
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Maintenance actions")
+                        Text(tr("Maintenance actions"))
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(.white)
                         ForEach(result.maintenanceActions, id: \.self) { action in
@@ -103,7 +103,7 @@ private struct TroubleshootingResultView: View {
                 }
             }
 
-            SafetyBanner(title: "Escalation advice", warnings: result.warnings + [result.escalationAdvice])
+            SafetyBanner(title: tr("Escalation advice"), warnings: result.warnings + [result.escalationAdvice])
         }
     }
 }

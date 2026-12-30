@@ -86,7 +86,7 @@ final class TroubleshooterViewModel: ObservableObject {
 
     func troubleshoot(service: any TroubleshootingService) async {
         guard !symptoms.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = "Describe the symptom first."
+            errorMessage = tr("Describe the symptom first.")
             return
         }
 
@@ -117,7 +117,7 @@ final class ErrorCodeScannerViewModel: ObservableObject {
 
     func interpret(service: any ErrorCodeService, context: ModelContext) async {
         guard !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = "Enter or scan an error code."
+            errorMessage = tr("Enter or scan an error code.")
             return
         }
 
@@ -148,7 +148,7 @@ final class VoiceAssistantViewModel: ObservableObject {
 
     func submit(service: any VoiceAssistantService, context: ModelContext) async {
         guard !transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            errorMessage = "Ask a maintenance question first."
+            errorMessage = tr("Ask a maintenance question first.")
             return
         }
 
@@ -193,8 +193,8 @@ final class ReportsViewModel: ObservableObject {
         do {
             let safetyNotes = Array(Set(appliances.flatMap { SafetyPolicy.warnings(for: $0.applianceType) })).sorted()
             let payload = MaintenanceReportPayload(
-                title: "Maintenance Report",
-                subtitle: "Appliance inventory, open maintenance tasks, and safety notes.",
+                title: tr("Maintenance Report"),
+                subtitle: tr("Appliance inventory, open maintenance tasks, and safety notes."),
                 generatedAt: .now,
                 appliances: appliances,
                 tasks: tasks,

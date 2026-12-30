@@ -14,7 +14,7 @@ final class PDFReportService {
     func makeReport(payload: MaintenanceReportPayload) throws -> URL {
         let pageBounds = CGRect(x: 0, y: 0, width: 612, height: 792)
         let renderer = UIGraphicsPDFRenderer(bounds: pageBounds)
-        let safeTitle = payload.title.replacingOccurrences(of: " ", with: "-")
+        let safeTitle = "FixLens"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(safeTitle)-\(UUID().uuidString.prefix(8)).pdf")
 
         try renderer.writePDF(to: url) { context in
@@ -33,13 +33,13 @@ final class PDFReportService {
             if y + height > bounds.height - 44 { context.beginPage(); y = 44 }
             y = draw(value, at: y, in: bounds, margin: 44, font: font, color: heading ? .systemBlue : .black) + 8
         }
-        line("FixLens AR · " + payload.generatedAt.formatted(), heading: true)
+        line("FixLens AR · " + payload.generatedAt.localTimestamp, heading: true)
         for item in payload.appliances {
             line([item.propertyName ?? "", item.applianceType.displayName, item.modelPlaceholder].filter { !$0.isEmpty }.joined(separator: " · "), heading: true)
             for task in payload.tasks where task.applianceId == item.id {
                 let date = task.completedAt ?? task.dueDate
                 let state = task.category == "Observation" ? "Observation" : (task.completed ? "Completed" : "Due")
-                line(state + " · " + date.formatted() + " · " + task.title.components(separatedBy: .newlines).joined(separator: " "))
+                line(tr(state) + " · " + date.localTimestamp + " · " + task.title.components(separatedBy: .newlines).joined(separator: " "))
             }
         }
         for note in payload.safetyNotes { line(note) }

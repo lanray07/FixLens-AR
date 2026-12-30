@@ -1,0 +1,281 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read appliance labels and place markers on visible surfaces."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقرأوا بطاقات التجميل وعلامات المكان على السطح المرئي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নামের লেবেল এবং স্থান দৃশ্যমান পৃষ্ঠের উপর পড়ুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llegiu etiquetes i marques d' aparells a superfícies visibles."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取电器标签并给可见表面放置标记."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取相關標籤并放入可見表面"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čitajte oznake uređaja i postavljajte oznake na vidljive površine."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přečtěte si etikety spotřebičů a umístěte značky na viditelné povrchy."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læs apparatetiketter og sæt mærker på synlige overflader."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lees apparaat labels en plaats markers op zichtbare oppervlakken."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lue laitemerkinnät ja aseta merkkejä näkyville pinnoille."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisez les étiquettes de l'appareil et placez des marqueurs sur les surfaces visibles."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen Sie Geräteetiketten und platzieren Sie Markierungen auf sichtbaren Oberflächen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαβάστε ετικέτες συσκευών και τοποθετήστε τους δείκτες σε ορατές επιφάνειες."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઉપકરણના લેબલ વાંચો અને દૃશ્યમાન સપાટીઓ પર માર્કર્સ મૂકો."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קראו תוויות מחיאות וסמן מקום על פני השטח הנראה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपकरण लेबल और दृश्य सतहों पर जगह मार्करों को पढ़ें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olvassa el a készülék címkéit és helyezze a jelölőket látható felületekre."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca label dan tanda tempatan pada permukaan terlihat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leggere le etichette degli elettrodomestici e posizionare i marcatori sulle superfici visibili."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外観ラベルとマーカーを見える表面に表示します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಉಪಕರಣದ ಲೇಬಲ್ಗಳನ್ನು ಓದಿ ಮತ್ತು ಗೋಚರ ಮೇಲ್ಮೈಗಳ ಮೇಲೆ ಗುರುತುಗಳನ್ನು ಇರಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가시성 표면에 어플라이드 머티어 라벨과 장소 마커를 읽으십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekep peralatan membaca label dan penanda tempat di permukaan yang tampak."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഉപകരണങ്ങളുടെ ലേബലുകൾ വായിക്കുകയും ദൃശ്യമായ പ്രതലങ്ങളിൽ മാർക്കറുകൾ സ്ഥാപിക്കുകയും ചെയ്യുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उपकरणांची लेबले वाचा आणि दृश्यमान पृष्ठभागांवर चिन्हक लावा."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apparatetiketter og plasser markørene på synlige overflater."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଉପକରଣର ଲେବଲ୍ ପଢ଼ନ୍ତୁ ଏବଂ ଦୃଶ୍ଯ଼ମାନ ପୃଷ୍ଠରେ ମାର୍କର୍ ରଖନ୍ତୁ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odczytywanie etykiet urządzeń i umieszczanie markerów na widocznych powierzchniach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia etiquetas de aparelhos e coloque marcadores em superfícies visíveis."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leia etiquetas do aparelho e coloque marcadores em superfícies visíveis."
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਉਪਕਰਣ ਲੇਬਲ ਪਡ਼੍ਹੋ ਅਤੇ ਦਿਖਾਈ ਦੇਣ ਵਾਲੀਆਂ ਸਤਹਾਂ ' ਤੇ ਮਾਰਕਰ ਲਗਾਓ।"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citiţi etichetele aparatelor şi puneţi markerii pe suprafeţe vizibile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитайте этикетки приборов и поместите маркеры на видимые поверхности."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čítajte štítky spotrebičov a umiestnite značky na viditeľné povrchy."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preberite oznake aparata in postavite oznake na vidne površine."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lea etiquetas de electrodomésticos y marcadores de posición en superficies visibles."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läs apparatetiketter och placera markörer på synliga ytor."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "கருவியின் லேபிள்களைப் படித்து, புலப்படும் மேற்பரப்புகளில் குறிப்பான்களை வைக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఉపకరణాలేబుల్లను చదివి, కనిపించే ఉపరితలాలపై గుర్తులను ఉంచండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อ่าน ป้าย และ ป้าย ที่ ติด ไว้ บน ผิว หน้า ที่ มอง เห็น ได้."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın etiketlerini ve görünür yüzeylerde yer işaretleyicilerini okuyun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читати етикетки та розмітки на видимих поверхнях."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ظاہری سطحوں پر موجود کرنٹ لیبل اور جگہ نشان پڑھیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc nhãn thiết bị và dấu chấm trên bề mặt có thể nhìn thấy được."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

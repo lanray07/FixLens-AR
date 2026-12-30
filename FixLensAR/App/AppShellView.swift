@@ -33,6 +33,7 @@ struct AppShellView: View {
                 .transition(.opacity)
             }
         }
+        .id(language)
         .environment(\.locale, locale)
         .environment(\.layoutDirection, locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
         .animation(.smooth(duration: 0.35), value: profiles.isEmpty)

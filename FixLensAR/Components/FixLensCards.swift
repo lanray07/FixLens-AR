@@ -23,7 +23,7 @@ struct ApplianceCard: View {
                 Text(appliance.modelPlaceholder)
                     .font(.caption)
                     .foregroundStyle(FixLensTheme.secondaryText)
-                Text("Added \(appliance.createdAt.formatted(date: .abbreviated, time: .omitted))")
+                Text(appliance.createdAt.localDate)
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.45))
             }
@@ -116,14 +116,14 @@ struct MaintenanceTaskCard: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.white)
                         .strikethrough(task.completed)
-                    Text(task.dueDate.formatted(date: .abbreviated, time: .omitted))
+                    Text(task.dueDate.localDate)
                         .font(.caption)
                         .foregroundStyle(FixLensTheme.secondaryText)
                 }
 
                 Spacer(minLength: 0)
 
-                Text(task.safetyLevel.rawValue)
+                Text(tr(task.safetyLevel.rawValue))
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(task.safetyLevel == .professionalOnly ? FixLensTheme.warning : FixLensTheme.emerald)
                     .padding(.horizontal, 9)
@@ -147,7 +147,7 @@ struct ErrorCodeCard: View {
                     .font(.headline.weight(.bold))
                     .foregroundStyle(.white)
                 Spacer()
-                Text("OCR")
+                Text(tr("OCR"))
                     .font(.caption.weight(.bold))
                     .foregroundStyle(FixLensTheme.electricBlue)
             }
@@ -205,8 +205,8 @@ struct AnalyticsChartCard: View {
 
             Chart(data) { item in
                 BarMark(
-                    x: .value("Item", item.label),
-                    y: .value("Score", item.value)
+                    x: .value(tr("Item"), item.label),
+                    y: .value(tr("Score"), item.value)
                 )
                 .foregroundStyle(
                     LinearGradient(colors: [FixLensTheme.electricBlue, FixLensTheme.emerald], startPoint: .bottom, endPoint: .top)
@@ -253,13 +253,13 @@ struct UpgradeBanner: View {
                     .font(.title3.weight(.bold))
                     .foregroundStyle(FixLensTheme.emerald)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Unlock \(plan.displayName)")
+                    Text(plan.displayName)
                         .font(.headline.weight(.semibold))
                         .foregroundStyle(.white)
                     Text(plan.features.prefix(3).joined(separator: " • "))
                         .font(.caption)
                         .foregroundStyle(FixLensTheme.secondaryText)
-                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 Image(systemName: "chevron.right")

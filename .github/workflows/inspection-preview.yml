@@ -7,9 +7,9 @@ permissions:
 jobs:
   preview:
     runs-on: macos-latest
-    timeout-minutes: 28
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python3 Tools/check_inspections.py
       - name: Build simulator app
         run: |
@@ -23,14 +23,22 @@ jobs:
             id=$(xcrun simctl list devices available -j | jq -r --arg re "$pattern" '[.devices | to_entries[] | select(.key|contains("iOS")) | .value[] | select(.name|test($re))] | last.udid')
             xcrun simctl bootstatus "$id" -b
             xcrun simctl install "$id" "$RUNNER_TEMP/out/Build/Products/Debug-iphonesimulator/FixLensAR.app"
-            for code in ar-SA bn-IN ca zh-Hans zh-Hant hr cs da nl-NL en-AU en-CA en-GB en-US fi fr-FR fr-CA de-DE el gu-IN he hi hu id it ja kn-IN ko ms ml-IN mr-IN nb or-IN pl pt-BR pt-PT pa-IN ro ru sk sl es-MX es-ES sv ta-IN te-IN th tr uk ur-PK vi; do
-              SIMCTL_CHILD_FIXLENS_CAPTURE="$code" xcrun simctl launch --terminate-running-process "$id" com.fixlensar.app -AppleLanguages "($code)" -AppleLocale "$code"
-              sleep 3
-              xcrun simctl io "$id" screenshot "previews/$code-${pattern%% *}.png"
+            export SIMCTL_CHILD_FIXLENS_CAPTURE="ar-SA bn-IN ca zh-Hans zh-Hant hr cs da nl-NL en-AU en-CA en-GB en-US fi fr-FR fr-CA de-DE el gu-IN he hi hu id it ja kn-IN ko ms ml-IN mr-IN nb or-IN pl pt-BR pt-PT pa-IN ro ru sk sl es-MX es-ES sv ta-IN te-IN th tr uk ur-PK vi"
+            xcrun simctl launch "$id" com.fixlensar.app
+            data=$(xcrun simctl get_app_container "$id" com.fixlensar.app data)
+            dir="$data/Documents/previews"
+            for attempt in {1..120}; do
+              if test -f "$dir/done"; then break; fi
+              sleep 5
             done
+            cp -R "$dir" "previews/${pattern%% *}"
+            test -f "$dir/done"
+            test "$(find "$dir" -name '*.png' | wc -l)" -eq 150
             xcrun simctl shutdown "$id"
           done
-      - uses: actions/upload-artifact@v4
+      - name: Verify production configuration
+        run: xcodebuild -quiet -project FixLensAR.xcodeproj -scheme FixLensAR -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: inspection-previews

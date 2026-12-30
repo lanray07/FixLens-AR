@@ -13,13 +13,13 @@ struct PaywallView: View {
                     Text("FixLens Pro")
                         .font(.system(size: 38, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
-                    Text("Keep three appliance records free. Pro adds unlimited records and PDF reports. Property Pro also groups records by location.")
+                    Text(tr("Keep three appliance records free. Pro adds unlimited records and PDF reports. Property Pro also groups records by location."))
                         .font(.subheadline)
                         .foregroundStyle(FixLensTheme.secondaryText)
                 }
 
                 if subscriptionStore.isLoading && subscriptionStore.products.isEmpty {
-                    LoadingStateView(title: "Loading subscriptions")
+                    LoadingStateView(title: tr("Loading subscriptions"))
                 }
 
                 ForEach(premiumPlans) { plan in
@@ -31,7 +31,7 @@ struct PaywallView: View {
                 Button {
                     Task { await subscriptionStore.restorePurchases() }
                 } label: {
-                    Label("Restore Purchases", systemImage: "arrow.clockwise")
+                    Label(tr("Restore Purchases"), systemImage: "arrow.clockwise")
                         .font(.headline.weight(.semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -54,7 +54,7 @@ struct PaywallView: View {
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Upgrade")
+        .navigationTitle(tr("Upgrade"))
         .task {
             await subscriptionStore.loadProducts()
         }
@@ -125,20 +125,17 @@ private struct PlanCard: View {
     }
 
     private var subscriptionLengthText: String {
-        if let period = product?.subscription?.subscriptionPeriod {
-            return period.displayText
-        }
         return plan.subscriptionLength
     }
 
     private var buttonTitle: String {
         if product != nil {
-            return "Subscribe"
+            return tr("Subscribe")
         }
 #if DEBUG
-        return "Activate Preview"
+        return tr("Activate Preview")
 #else
-        return "Unavailable"
+        return tr("Unavailable")
 #endif
     }
 
@@ -155,44 +152,21 @@ private struct SubscriptionLegalCard: View {
     var body: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Subscription terms")
+                Text(tr("Subscription terms"))
                     .font(.headline.weight(.bold))
                     .foregroundStyle(.white)
-                Text("Subscriptions renew automatically until canceled. You can manage or cancel a subscription in your App Store account settings.")
+                Text(tr("Subscriptions renew automatically until canceled. You can manage or cancel a subscription in your App Store account settings."))
                     .font(.caption)
                     .foregroundStyle(FixLensTheme.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 14) {
-                    Link("Privacy Policy", destination: LegalLinks.privacyPolicyURL)
-                    Link("Terms of Use (EULA)", destination: LegalLinks.termsOfUseURL)
+                    Link(tr("Privacy Policy"), destination: LegalLinks.privacyPolicyURL)
+                    Link(tr("Terms of Use (EULA)"), destination: LegalLinks.termsOfUseURL)
                 }
                 .font(.caption.weight(.bold))
                 .foregroundStyle(FixLensTheme.emerald)
             }
         }
-    }
-}
-
-private extension Product.SubscriptionPeriod {
-    var displayText: String {
-        let unitName: String
-        switch unit {
-        case .day:
-            unitName = "day"
-        case .week:
-            unitName = "week"
-        case .month:
-            unitName = "month"
-        case .year:
-            unitName = "year"
-        @unknown default:
-            unitName = "period"
-        }
-
-        if value == 1 {
-            return "\(unitName.capitalized) subscription"
-        }
-        return "\(value) \(unitName)s subscription"
     }
 }

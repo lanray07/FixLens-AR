@@ -34,7 +34,7 @@ print("50 locale selections and label checks passed")
 '''
 with tempfile.TemporaryDirectory() as folder:
     test = Path(folder) / "main.swift"
-    test.write_text("import Foundation\n" + types + copy + checks, encoding="utf8")
+    test.write_text("import Foundation\nfunc tr(_ value: String) -> String { value }\n" + types + copy + checks, encoding="utf8")
     exe = Path(folder) / "check.exe"
     subprocess.run(["swiftc", str(test), "-o", str(exe)], check=True)
     subprocess.run([str(exe)], check=True)

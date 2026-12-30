@@ -10,14 +10,14 @@ struct ErrorCodeScannerView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 SectionHeader(
-                    title: "Error Code Scanner",
-                    subtitle: "Read display text and check the code against your model manual.",
+                    title: tr("Error Code Scanner"),
+                    subtitle: tr("Read display text and check the code against your model manual."),
                     icon: "text.viewfinder"
                 )
 
                 GlassCard {
                     VStack(alignment: .leading, spacing: 14) {
-                        Picker("Appliance", selection: $viewModel.selectedType) {
+                        Picker(tr("Appliance"), selection: $viewModel.selectedType) {
                             ForEach(ApplianceType.allCases.filter { $0 != .unknown }) { type in
                                 Text(type.displayName).tag(type)
                             }
@@ -25,7 +25,7 @@ struct ErrorCodeScannerView: View {
                         .pickerStyle(.menu)
                         .tint(.white)
 
-                        TextField("Code", text: $viewModel.code)
+                        TextField(tr("Code"), text: $viewModel.code)
                             .textInputAutocapitalization(.characters)
                             .foregroundStyle(.white)
                             .padding(12)
@@ -39,7 +39,7 @@ struct ErrorCodeScannerView: View {
                                     await viewModel.interpret(service: services.errorCodes, context: modelContext)
                                 }
                             } label: {
-                                Label("Review", systemImage: "sparkles")
+                                Label(tr("Review"), systemImage: "sparkles")
                                     .font(.headline.weight(.semibold))
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 13)
@@ -52,11 +52,11 @@ struct ErrorCodeScannerView: View {
                 }
 
                 if !viewModel.recognizedText.isEmpty {
-                    ReportPreviewView(title: "Recognized display text", rows: viewModel.recognizedText)
+                    ReportPreviewView(title: tr("Recognized display text"), rows: viewModel.recognizedText)
                 }
 
                 if viewModel.isLoading {
-                    LoadingStateView(title: "Interpreting code")
+                    LoadingStateView(title: tr("Interpreting code"))
                 }
 
                 if let errorMessage = viewModel.errorMessage {
@@ -65,13 +65,13 @@ struct ErrorCodeScannerView: View {
 
                 if let result = viewModel.result {
                     ErrorCodeCard(result: result)
-                    SafetyBanner(title: "Error-code safety guidance", warnings: result.warnings + [result.escalationAdvice])
+                    SafetyBanner(title: tr("Error-code safety guidance"), warnings: result.warnings + [result.escalationAdvice])
                 }
             }
             .padding(20)
         }
         .background(PremiumBackground())
-        .navigationTitle("Error Code")
+        .navigationTitle(tr("Error Code"))
         .onChange(of: viewModel.code) { viewModel.result = nil }
         .onChange(of: viewModel.selectedType) { viewModel.result = nil }
     }

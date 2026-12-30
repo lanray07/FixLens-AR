@@ -23,13 +23,7 @@
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>NSCameraUsageDescription</key>
-	<string>FixLens AR uses the camera to scan appliances and display AR maintenance guidance.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>FixLens AR uses the microphone for voice questions and maintenance notes.</string>
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>FixLens AR uses speech recognition to transcribe maintenance questions.</string>
-	<key>NSUserNotificationsUsageDescription</key>
-	<string>FixLens AR sends maintenance reminder notifications.</string>
+	<string>Read appliance labels and place markers on visible surfaces.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

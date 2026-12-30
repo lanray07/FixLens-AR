@@ -3,11 +3,11 @@ import Foundation
 
 final class LocalGuideService: TroubleshootingService, MaintenanceGuideService, ErrorCodeService, ApplianceHealthService, VoiceAssistantService {
     func troubleshoot(applianceType: ApplianceType, symptoms: String, errorCode: String?) async throws -> TroubleshootingResult {
-        let codeText = errorCode?.isEmpty == false ? " The displayed code \(errorCode ?? "") may indicate a manufacturer-specific condition." : ""
+        let codeText = errorCode?.isEmpty == false ? " · " + (errorCode ?? "") : ""
 
         return TroubleshootingResult(
             summary: "\(applianceType.displayName) · \(symptoms)\(codeText)",
-            possibleCauses: ["Cause unconfirmed. Check the exact model manual."],
+            possibleCauses: [tr("Cause unconfirmed. Check the exact model manual.")],
             maintenanceActions: safeMaintenanceActions(for: applianceType),
             warnings: SafetyPolicy.warnings(for: applianceType),
             escalationAdvice: SafetyPolicy.escalationAdvice(for: applianceType)
@@ -21,34 +21,34 @@ final class LocalGuideService: TroubleshootingService, MaintenanceGuideService, 
         return [
             MaintenanceGuide(
                 applianceType: applianceType,
-                title: "Routine visual check",
+                title: tr("Routine visual check"),
                 estimatedTimeMinutes: 6,
                 difficulty: .easy,
-                requiredTools: ["Torch", "Manufacturer manual"],
+                requiredTools: [tr("Torch"), tr("Manufacturer manual")],
                 safetyWarnings: warnings,
                 steps: [
-                    "Confirm the appliance is in a safe, normal operating state.",
-                    "Check visible labels, displays, vents, and accessible controls.",
-                    "Look for leaks, heat damage, unusual smells, or warning indicators.",
-                    "Record findings in the appliance history."
+                    tr("Confirm the appliance is in a safe, normal operating state."),
+                    tr("Check visible labels, displays, vents, and accessible controls."),
+                    tr("Look for leaks, heat damage, unusual smells, or warning indicators."),
+                    tr("Record findings in the appliance history.")
                 ]
             ),
             MaintenanceGuide(
                 applianceType: applianceType,
-                title: applianceType.isHighRisk ? "Professional service preparation" : "Filter or surface care",
+                title: applianceType.isHighRisk ? tr("Professional service preparation") : tr("Filter or surface care"),
                 estimatedTimeMinutes: applianceType.isHighRisk ? 4 : 12,
                 difficulty: difficulty,
-                requiredTools: applianceType.isHighRisk ? ["Service history", "Photos of labels"] : ["Microfibre cloth", "Warm water", "Manufacturer-approved cleaner"],
+                requiredTools: applianceType.isHighRisk ? [tr("Service history"), tr("Photos of labels")] : [tr("Microfibre cloth"), tr("Warm water"), tr("Manufacturer-approved cleaner")],
                 safetyWarnings: warnings,
                 steps: applianceType.isHighRisk ? [
-                    "Photograph the external model label and any visible warning state.",
-                    "Do not open covers, sealed panels, or safety-critical parts.",
-                    "Book a qualified professional and share the saved report."
+                    tr("Photograph the external model label and any visible warning state."),
+                    tr("Do not open covers, sealed panels, or safety-critical parts."),
+                    tr("Book a qualified professional and share the saved report.")
                 ] : [
-                    "Power down only where the manufacturer manual recommends it.",
-                    "Remove loose debris from accessible filter or surface areas.",
-                    "Clean gently using manufacturer-approved materials.",
-                    "Reassemble and log the maintenance date."
+                    tr("Power down only where the manufacturer manual recommends it."),
+                    tr("Remove loose debris from accessible filter or surface areas."),
+                    tr("Clean gently using manufacturer-approved materials."),
+                    tr("Reassemble and log the maintenance date.")
                 ]
             )
         ]
@@ -58,8 +58,8 @@ final class LocalGuideService: TroubleshootingService, MaintenanceGuideService, 
 
         return ErrorCodeResult(
             code: code.uppercased(),
-            explanation: "This code may indicate a manufacturer-specific warning. FixLens AR treats error-code guidance as informational and recommends confirming with the appliance manual.",
-            possibleCauses: ["Cause unconfirmed. Check the exact model manual."],
+            explanation: tr("This code may indicate a manufacturer-specific warning. FixLens AR treats error-code guidance as informational and recommends confirming with the appliance manual."),
+            possibleCauses: [tr("Cause unconfirmed. Check the exact model manual.")],
             troubleshootingSteps: safeMaintenanceActions(for: applianceType),
             warnings: SafetyPolicy.warnings(for: applianceType),
             escalationAdvice: SafetyPolicy.escalationAdvice(for: applianceType)
@@ -78,8 +78,8 @@ final class LocalGuideService: TroubleshootingService, MaintenanceGuideService, 
                 applianceName: appliance.modelPlaceholder,
                 healthScore: appliance.healthScore,
                 riskScore: overdueCount,
-                insight: overdueCount > 0 ? "Maintenance is overdue. Prioritize routine checks and update the service log." : "No overdue checks.",
-                nextAction: open.first.map { $0.title + " · " + $0.dueDate.formatted(date: .abbreviated, time: .omitted) } ?? "All tasks complete."
+                insight: overdueCount > 0 ? tr("Maintenance is overdue. Prioritize routine checks and update the service log.") : tr("No overdue checks."),
+                nextAction: open.first.map { $0.title + " · " + $0.dueDate.localDate } ?? tr("All tasks complete.")
             )
         }
     }
@@ -98,16 +98,16 @@ final class LocalGuideService: TroubleshootingService, MaintenanceGuideService, 
     private func safeMaintenanceActions(for applianceType: ApplianceType) -> [String] {
         if applianceType.isHighRisk {
             return [
-                "Record the external label and any displayed warning for this \(applianceType.displayName).",
-                "Do not open sealed panels, gas components, electrical internals, or high-voltage areas.",
-                "Contact a qualified professional if the warning persists or the appliance appears unsafe."
+                tr("Record the external label and any displayed warnings."),
+                tr("Do not open sealed panels, gas components, electrical internals, or high-voltage areas."),
+                tr("Contact a qualified professional if the warning persists or the appliance appears unsafe.")
             ]
         }
 
         return [
-            "Record visible observations for: \(applianceType.maintenanceComponents.joined(separator: ", ")).",
-            "Clean only manufacturer-approved parts.",
-            "Log the result and schedule the next maintenance reminder."
+            tr("Visible components") + " · " + applianceType.maintenanceComponents.joined(separator: ", "),
+            tr("Clean only manufacturer-approved parts."),
+            tr("Log the result and schedule the next maintenance reminder.")
         ]
     }
 }

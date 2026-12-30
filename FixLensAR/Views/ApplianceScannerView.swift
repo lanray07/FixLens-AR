@@ -58,7 +58,7 @@ struct ReadLabelButton: View {
                 .toolbar { Button(role: .cancel) { showing = false } label: { Image(systemName: "xmark") } }
             }
         }
-        .alert("Camera unavailable. Enter the text manually.", isPresented: $failed) { Button("OK") {} }
+        .alert(tr("Camera unavailable. Enter the text manually."), isPresented: $failed) { Button("OK") {} }
     }
 }
 
@@ -91,7 +91,8 @@ struct ApplianceScannerView: View {
                     }
                 }
                 if store.activePlan == .propertyProMonthly {
-                    TextField(copy.site, text: $site)
+                    LabeledContent(copy.site) { TextField(copy.site, text: $site).multilineTextAlignment(.trailing) }
+                    Text("Property Pro").font(.caption).foregroundStyle(.mint)
                 }
             } header: { Text(copy.device) }
             if type != .unknown {
@@ -114,6 +115,7 @@ struct ApplianceScannerView: View {
 #if DEBUG && targetEnvironment(simulator)
         .onAppear {
             if ProcessInfo.processInfo.environment["FIXLENS_CAPTURE"] != nil {
+                site = "01"
                 model = "WM 4200"
                 type = .washingMachine
             }

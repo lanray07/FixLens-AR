@@ -48,7 +48,7 @@ enum ApplianceType: String, CaseIterable, Identifiable, Codable, Hashable {
     case unknown = "Unknown Appliance"
 
     var id: String { rawValue }
-    var displayName: String { rawValue }
+    var displayName: String { tr(rawValue) }
 
     var symbolName: String {
         switch self {
@@ -80,31 +80,31 @@ enum ApplianceType: String, CaseIterable, Identifiable, Codable, Hashable {
     var maintenanceComponents: [String] {
         switch self {
         case .boiler:
-            ["Pressure gauge", "External controls", "Vent area", "Service label"]
+            [tr("Pressure gauge"), tr("External controls"), tr("Vent area"), tr("Service label")]
         case .washingMachine:
-            ["Detergent drawer", "Door seal", "Drain filter", "Water inlet hose"]
+            [tr("Detergent drawer"), tr("Door seal"), tr("Drain filter"), tr("Water inlet hose")]
         case .dishwasher:
-            ["Filter basket", "Spray arm", "Door seal", "Salt reservoir"]
+            [tr("Filter basket"), tr("Spray arm"), tr("Door seal"), tr("Salt reservoir")]
         case .fridge:
-            ["Door gasket", "Condenser area", "Temperature control", "Drain channel"]
+            [tr("Door gasket"), tr("Condenser area"), tr("Temperature control"), tr("Drain channel")]
         case .freezer:
-            ["Door gasket", "Defrost channel", "Vent area", "Temperature control"]
+            [tr("Door gasket"), tr("Defrost channel"), tr("Vent area"), tr("Temperature control")]
         case .oven:
-            ["Door seal", "Interior liner", "Control panel", "Fan cover"]
+            [tr("Door seal"), tr("Interior liner"), tr("Control panel"), tr("Fan cover")]
         case .hob:
-            ["Surface zones", "Control knobs", "Warning indicators", "Safety shutoff area"]
+            [tr("Surface zones"), tr("Control knobs"), tr("Warning indicators"), tr("Safety shutoff area")]
         case .radiator:
-            ["Bleed valve", "Thermostatic valve", "Pipe connections", "Surface condition"]
+            [tr("Bleed valve"), tr("Thermostatic valve"), tr("Pipe connections"), tr("Surface condition")]
         case .thermostat:
-            ["Display", "Schedule controls", "Battery cover", "Temperature sensor"]
+            [tr("Display"), tr("Schedule controls"), tr("Battery cover"), tr("Temperature sensor")]
         case .hvac:
-            ["Return vent", "Filter slot", "Drain line", "External service panel"]
+            [tr("Return vent"), tr("Filter slot"), tr("Drain line"), tr("External service panel")]
         case .waterHeater:
-            ["Temperature control", "Pressure relief label", "Drain valve", "Service label"]
+            [tr("Temperature control"), tr("Pressure relief label"), tr("Drain valve"), tr("Service label")]
         case .electricalPanel:
-            ["Breaker labels", "Warning indicators", "Panel cover", "Clearance zone"]
+            [tr("Breaker labels"), tr("Warning indicators"), tr("Panel cover"), tr("Clearance zone")]
         case .unknown:
-            ["Visible label", "Control area", "Service badge", "Access panel"]
+            [tr("Visible label"), tr("Control area"), tr("Service badge"), tr("Access panel")]
         }
     }
 }
@@ -133,7 +133,7 @@ enum SubscriptionPlan: String, CaseIterable, Identifiable, Codable, Hashable {
 
     var displayName: String {
         switch self {
-        case .free: "Free"
+        case .free: tr("Free")
         case .proMonthly: "FixLens Pro"
         case .proYearly: "FixLens Pro Yearly"
         case .propertyProMonthly: "Property Pro"
@@ -142,27 +142,27 @@ enum SubscriptionPlan: String, CaseIterable, Identifiable, Codable, Hashable {
 
     var pricePlaceholder: String {
         switch self {
-        case .free: "Included"
-        case .proMonthly, .proYearly, .propertyProMonthly: "Price unavailable"
+        case .free: tr("Included")
+        case .proMonthly, .proYearly, .propertyProMonthly: tr("Price unavailable")
         }
     }
 
     var subscriptionLength: String {
         switch self {
-        case .free: "Included"
-        case .proMonthly, .propertyProMonthly: "Monthly subscription"
-        case .proYearly: "Yearly subscription"
+        case .free: tr("Included")
+        case .proMonthly, .propertyProMonthly: tr("Monthly subscription")
+        case .proYearly: tr("Yearly subscription")
         }
     }
 
     var features: [String] {
         switch self {
         case .free:
-            ["Limited scans", "Basic maintenance guides", "Limited troubleshooting"]
+            [tr("Limited scans"), tr("Basic maintenance guides"), tr("Limited troubleshooting")]
         case .proMonthly, .proYearly:
-            ["Unlimited appliance records", "PDF inspection reports"]
+            [tr("Unlimited appliance records"), tr("PDF inspection reports")]
         case .propertyProMonthly:
-            ["Unlimited appliance records", "PDF inspection reports", "Group appliances by property"]
+            [tr("Unlimited appliance records"), tr("PDF inspection reports"), tr("Group appliances by property")]
         }
     }
 }
