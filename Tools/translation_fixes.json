@@ -214,7 +214,8 @@
     "Privacy Policy": "Dasar privasi",
     "Terms of Use (EULA)": "Syarat penggunaan (EULA)",
     "Subscribe": "Langgan",
-    "Restore Purchases": "Pulihkan pembelian"
+    "Restore Purchases": "Pulihkan pembelian",
+    "Properties": "Hartanah"
   },
   "nb": {
     "AR Guide": "AR-veiledning",
@@ -394,7 +395,8 @@
     "Privacy Policy": "개인정보 처리방침",
     "Terms of Use (EULA)": "이용 약관 (EULA)",
     "Subscribe": "구독하기",
-    "Restore Purchases": "구매 복원"
+    "Restore Purchases": "구매 복원",
+    "Free": "무료"
   },
   "th": {
     "Privacy Policy": "นโยบายความเป็นส่วนตัว",
@@ -406,6 +408,7 @@
     "Privacy Policy": "رازداری کی پالیسی",
     "Terms of Use (EULA)": "استعمال کی شرائط (EULA)",
     "Subscribe": "سبسکرائب کریں",
-    "Restore Purchases": "خریداریاں بحال کریں"
+    "Restore Purchases": "خریداریاں بحال کریں",
+    "Pipe connections": "پائپ کے جوڑ"
   }
 }

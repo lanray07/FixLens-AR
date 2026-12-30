@@ -2,251 +2,251 @@
   "ar-SA": {
     "name": "FixLens AR",
     "keywords": "الجهاز,الفحص,السجل,غسالة ملابس,غسالة أطباق,ثلاجة,مرجل",
-    "description": "امسح ملصق الطراز أو أدخله يدويًا. اختر الجهاز وحدد موعد الفحص التالي.\n\nاستخدم الكاميرا على الأجهزة المدعمة أو أدخل التفاصيل بشكل يدوي، وحدد موعداً للتفتيش وحافظ على تاريخ الملاحظات، و ضع علامات البحث الخاصة بك على السطح المكتشف.\n\nوتشمل الخطة الحرة ثلاثة سجلات للتشغيل، ويضيف نظام \" برو \" السجلات غير المحدودة وصادرات قوات الدفاع الشعبي، كما يُجمع نظام الممتلكات أيضاً على الأجهزة حسب الموقع.\n\nسياسة الخصوصية https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nشروط الاستخدام (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "امسح ملصق الطراز أو أدخله يدويًا. اختر الجهاز وحدد موعد الفحص التالي.\n\nسجّل ثلاثة أجهزة مجانًا. يتيح Pro سجلات غير محدودة وتقارير PDF. يضيف Property Pro تجميع الأجهزة حسب الموقع.\n\nسياسة الخصوصية https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nشروط الاستخدام (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "bn-IN": {
     "name": "FixLens AR",
     "keywords": "যন্ত্র,পরিদর্শন,ইতিহাস,ওয়াশিং মেশিন",
-    "description": "লেবেল স্ক্যান করুন বা মডেল লিখুন। যন্ত্র বেছে নিয়ে পরবর্তী পরীক্ষার তারিখ ঠিক করুন।\n\nসমর্থিত ডিভাইস অথবা ডোমেইনের বিস্তারিত বিবরণ ব্যবহার করুন। কোনো তথ্য সনাক্ত করার জন্য নিজের আর চিহ্নের ইতিহাস উল্লেখ করুন।\n\nমুক্ত পরিকল্পনার মধ্যে তিনটি অ্যাপার প্রোফাইল রয়েছে। প্রো-স্ট্রেশন রেকর্ড এবং PDF রপ্তানির অসীম রেকর্ড যোগ করেছে।\n\nগোপনীয়তা নীতি https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nব্যবহারের শর্তাবলি (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "লেবেল স্ক্যান করুন বা মডেল লিখুন। যন্ত্র বেছে নিয়ে পরবর্তী পরীক্ষার তারিখ ঠিক করুন।\n\nতিনটি যন্ত্রের তথ্য বিনামূল্যে রাখুন। Pro-তে সীমাহীন রেকর্ড ও PDF রিপোর্ট পাবেন। Property Pro-তে স্থান অনুযায়ী যন্ত্র সাজাতে পারবেন।\n\nগোপনীয়তা নীতি https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nব্যবহারের শর্তাবলি (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ca": {
     "name": "FixLens AR",
     "keywords": "Aparell,Revisió,Historial,Rentadora,Rentaplats,Nevera,Caldera,Model,Calendari,AR",
-    "description": "Escaneja l’etiqueta o escriu el model. Tria l’aparell i la data de la propera revisió.\n\nUseu la càmera sobre dispositius acceptats o introduïu- hi detalls manualment del model. Establiu una data d' inspecció i manteniu un historial d' observacions. Poseu els vostres propis marcadors AR en superfície detectades.\n\nEl pla lliure inclou tres registres d' aparells. Pro afegeix registres il· limitats i exportació PDF. La propietat Pro també agrupa els aparells amb electrodo per ubicació.\n\nPolítica de privadesa https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nCondicions d’ús (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Escaneja l’etiqueta o escriu el model. Tria l’aparell i la data de la propera revisió.\n\nPots registrar tres aparells gratis. Pro ofereix registres il·limitats i informes PDF. Property Pro també agrupa els aparells per ubicació.\n\nPolítica de privadesa https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nCondicions d’ús (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "zh-Hans": {
     "name": "FixLens AR",
     "keywords": "设备,检查,历史记录,洗衣机,洗碗机,冰箱,锅炉,型号,日历,AR",
-    "description": "扫描标签或手动输入型号，选择设备并设置下次检查日期。\n\n使用相机在支持的设备上或手动输入模型细节。 设定检查日期并保存观测历史。 在检测到的表面放置自己的AR标记 。\n\n免费计划包括了三件电器记录. Pro增加了无限记录和PDF导出. Property Pro还按地点组合了电器.\n\n隐私政策 https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n使用条款 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "扫描标签或手动输入型号，选择设备并设置下次检查日期。\n\n可免费记录三台设备。Pro 提供无限条记录和 PDF 报告。Property Pro 还可按地点对设备分组。\n\n隐私政策 https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n使用条款 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "zh-Hant": {
     "name": "FixLens AR",
     "keywords": "設備,檢查,歷史紀錄,洗衣機,洗碗機,冰箱,鍋爐,型號,行事曆,AR",
-    "description": "掃描標籤或手動輸入型號，選擇設備並設定下次檢查日期。\n\n在被支持的裝置上使用相機或手動輸入模型細節。 設定檢查日期并保持觀察歷史。 在被測出表面放出自有的AR 標記 。\n\n可免費記錄三台設備。Pro 提供無限筆紀錄及 PDF 匯出，Property Pro 另可依地點分組。\n\n隱私權政策 https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n使用條款 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "掃描標籤或手動輸入型號，選擇設備並設定下次檢查日期。\n\n可免費記錄三台設備。Pro 提供無限筆紀錄及 PDF 報告。Property Pro 另可依地點將設備分組。\n\n隱私權政策 https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n使用條款 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "hr": {
     "name": "FixLens AR",
     "keywords": "Uređaj,Pregled,Povijest,Perilica rublja,Perilica posuđa,Hladnjak,Kotao,Model,Kalendar,AR",
-    "description": "Skenirajte oznaku ili unesite model. Odaberite uređaj i datum sljedećeg pregleda.\n\nSkenirajte kamerom na podržanim uređajima ili upišite model. Odaberite datum pregleda, vodite evidenciju i postavite vlastite AR oznake na površine.\n\nBesplatno za tri uređaja. Pro dodaje neograničene zapise i PDF izvoz. Property Pro grupira uređaje po lokaciji.\n\nPravila privatnosti https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nUvjeti upotrebe (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Skenirajte oznaku ili unesite model. Odaberite uređaj i datum sljedećeg pregleda.\n\nTri zapisa uređaja su besplatna. Pro dodaje neograničene zapise i PDF izvješća. Property Pro omogućuje i grupiranje uređaja po lokaciji.\n\nPravila privatnosti https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nUvjeti upotrebe (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "cs": {
     "name": "FixLens AR",
     "keywords": "Spotřebič,Kontrola,Historie,Pračka,Myčka,Lednice,Kotel,Model,Kalendář,AR",
-    "description": "Načtěte štítek nebo zadejte model. Vyberte spotřebič a datum příští kontroly.\n\nPoužijte fotoaparát na podporovaných zařízeních nebo zadejte údaje o modelu ručně. Nastavte datum kontroly a uchovejte historii pozorování. Umístěte si vlastní značky AR na detekované povrchy.\n\nBezplatná plán obsahuje tři záznamy spotřebičů. Pro přidává neomezené záznamy a PDF export. Property Pro také skupiny spotřebičů podle umístění.\n\nOchrana osobních údajů https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nPodmínky použití (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Načtěte štítek nebo zadejte model. Vyberte spotřebič a datum příští kontroly.\n\nTři záznamy spotřebičů jsou zdarma. Pro nabízí neomezené záznamy a zprávy PDF. Property Pro také seskupuje spotřebiče podle místa.\n\nOchrana osobních údajů https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nPodmínky použití (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "da": {
     "name": "FixLens AR",
     "keywords": "Apparat,Eftersyn,Historik,Vaskemaskine,Opvaskemaskine,Køleskab,Fyr,Model,Kalender,AR",
-    "description": "Scan mærkaten eller indtast modellen. Vælg apparat og dato for næste eftersyn.\n\nBrug kameraet på understøttede enheder eller indtast modeldetaljer manuelt. Sæt en inspektionsdato og holde en historie af observationer. Placer dine egne AR markører på detekterede overflader.\n\nDen gratis plan omfatter tre apparater poster. Pro tilføjer ubegrænset optegnelser og PDF eksport. Property Pro også grupper apparater efter placering.\n\nPrivatlivspolitik https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nBetingelser for anvendelse (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scan mærkaten eller indtast modellen. Vælg apparat og dato for næste eftersyn.\n\nRegistrer tre apparater gratis. Pro giver ubegrænset registrering og PDF-rapporter. Property Pro grupperer også apparater efter placering.\n\nPrivatlivspolitik https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nBetingelser for anvendelse (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "nl-NL": {
     "name": "FixLens AR",
     "keywords": "Apparaat,Inspectie,Geschiedenis,Wasmachine,Vaatwasser,Koelkast,Cv-ketel,Model,Agenda,AR",
-    "description": "Scan het modelnummer of voer het in. Kies het apparaat en de datum van de volgende controle.\n\nGebruik de camera op ondersteunde apparaten of voer de details van het model handmatig in. Stel een inspectiedatum in en bewaar een geschiedenis van waarnemingen. Plaats uw eigen AR-markeringen op gedetecteerde oppervlakken.\n\nHet gratis plan bevat drie apparaat records. Pro voegt onbeperkt records en PDF-export. Property ook groepen apparaten per locatie.\n\nPrivacybeleid https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nGebruiksvoorwaarden (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scan het modelnummer of voer het in. Kies het apparaat en de datum van de volgende controle.\n\nRegistreer gratis drie apparaten. Pro biedt onbeperkte registratie en PDF-rapporten. Met Property Pro groepeer je apparaten ook per locatie.\n\nPrivacybeleid https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nGebruiksvoorwaarden (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "en-AU": {
     "name": "FixLens AR",
     "keywords": "Appliance,Inspection,History,Washing machine,Dishwasher,Fridge,Boiler,Model,Calendar,AR",
-    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nUse the camera on supported devices or enter model details manually. Set an inspection date and keep a history of observations. Place your own AR markers on detected surfaces.\n\nThe free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nThree appliance records are free. Pro adds unlimited records and PDF reports. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "en-CA": {
     "name": "FixLens AR",
     "keywords": "Appliance,Inspection,History,Washing machine,Dishwasher,Fridge,Boiler,Model,Calendar,AR",
-    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nUse the camera on supported devices or enter model details manually. Set an inspection date and keep a history of observations. Place your own AR markers on detected surfaces.\n\nThe free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nThree appliance records are free. Pro adds unlimited records and PDF reports. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "en-GB": {
     "name": "FixLens AR",
     "keywords": "Appliance,Inspection,History,Washing machine,Dishwasher,Fridge,Boiler,Model,Calendar,AR",
-    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nUse the camera on supported devices or enter model details manually. Set an inspection date and keep a history of observations. Place your own AR markers on detected surfaces.\n\nThe free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nThree appliance records are free. Pro adds unlimited records and PDF reports. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "en-US": {
     "name": "FixLens AR",
     "keywords": "Appliance,Inspection,History,Washing machine,Dishwasher,Fridge,Boiler,Model,Calendar,AR",
-    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nUse the camera on supported devices or enter model details manually. Set an inspection date and keep a history of observations. Place your own AR markers on detected surfaces.\n\nThe free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection.\n\nThree appliance records are free. Pro adds unlimited records and PDF reports. Property Pro also groups appliances by location.\n\nPrivacy Policy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTerms of Use (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "fi": {
     "name": "FixLens AR",
     "keywords": "Laite,Tarkastus,Historia,Pesukone,Astianpesukone,Jääkaappi,Kattila,Malli,Kalenteri,AR",
-    "description": "Skannaa tarra tai kirjoita malli. Valitse laite ja seuraava tarkastuspäivä.\n\nKäytä kameraa tukilaitteissa tai kirjoita mallin tiedot käsin. Aseta tarkastuspäivä ja pidä havaintohistoria. Aseta omat AR-merkit havaituille pinnoille.\n\nIlmainen suunnitelma sisältää kolme laite kirjaa. Pro lisää rajoittamaton kirjaa ja PDF vienti. Pro myös ryhmitellä laitteita sijainnin mukaan.\n\nYksityisyyden suoja https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nKäyttöehdot (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Skannaa tarra tai kirjoita malli. Valitse laite ja seuraava tarkastuspäivä.\n\nTallenna kolme laitetta maksutta. Pro sisältää rajattomasti laitteita ja PDF-raportit. Property Pro ryhmittelee laitteet myös sijainnin mukaan.\n\nYksityisyyden suoja https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nKäyttöehdot (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "fr-FR": {
     "name": "FixLens AR",
     "keywords": "Appareil,Inspection,Historique,Lave-linge,Lave-vaisselle,Réfrigérateur,Chaudière,Modèle,AR",
-    "description": "Scannez la référence du modèle ou saisissez-la. Choisissez l’appareil et la date du prochain contrôle.\n\nUtilisez la caméra sur les appareils pris en charge ou entrez les détails du modèle manuellement. Définissez une date d'inspection et conservez un historique des observations.\n\nLe plan gratuit comprend trois enregistrements d'appareils. Pro ajoute des enregistrements illimités et l'exportation PDF.\n\nPolitique de confidentialité https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nConditions d'utilisation (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scannez la référence du modèle ou saisissez-la. Choisissez l’appareil et la date du prochain contrôle.\n\nEnregistrez trois appareils gratuitement. Pro permet un nombre illimité de fiches et des rapports PDF. Property Pro regroupe aussi les appareils par lieu.\n\nPolitique de confidentialité https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nConditions d'utilisation (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "fr-CA": {
     "name": "FixLens AR",
     "keywords": "Appareil,Inspection,Historique,Lave-linge,Lave-vaisselle,Réfrigérateur,Chaudière,Modèle,AR",
-    "description": "Scannez la référence du modèle ou saisissez-la. Choisissez l’appareil et la date du prochain contrôle.\n\nUtilisez la caméra sur les appareils pris en charge ou entrez les détails du modèle manuellement. Définissez une date d'inspection et conservez un historique des observations.\n\nLe plan gratuit comprend trois enregistrements d'appareils. Pro ajoute des enregistrements illimités et l'exportation PDF.\n\nPolitique de confidentialité https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nConditions d'utilisation (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scannez la référence du modèle ou saisissez-la. Choisissez l’appareil et la date du prochain contrôle.\n\nEnregistrez trois appareils gratuitement. Pro permet un nombre illimité de fiches et des rapports PDF. Property Pro regroupe aussi les appareils par lieu.\n\nPolitique de confidentialité https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nConditions d'utilisation (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "de-DE": {
     "name": "FixLens AR",
     "keywords": "Gerät,Prüfung,Verlauf,Waschmaschine,Geschirrspüler,Kühlschrank,Heizkessel,Modell,Kalender,AR",
-    "description": "Scanne die Modellbezeichnung oder gib sie ein. Wähle das Gerät und den nächsten Prüftermin.\n\nVerwenden Sie die Kamera auf unterstützten Geräten oder geben Sie Modelldetails manuell ein. Legen Sie ein Inspektionsdatum fest und führen Sie eine Beobachtungshistorie. Platzieren Sie Ihre eigenen AR-Marker auf erkannten Oberflächen.\n\nDer kostenlose Plan beinhaltet drei Geräteeinträge. Pro fügt unbegrenzte Datensätze und PDF-Export hinzu. Property Pro gruppiert die Geräte auch nach Standort.\n\nDatenschutz https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nNutzungsbedingungen (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scanne die Modellbezeichnung oder gib sie ein. Wähle das Gerät und den nächsten Prüftermin.\n\nDrei Geräte sind kostenlos. Pro bietet unbegrenzte Einträge und PDF-Berichte. Mit Property Pro können Sie Geräte auch nach Standort gruppieren.\n\nDatenschutz https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nNutzungsbedingungen (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "el": {
     "name": "FixLens AR",
     "keywords": "Συσκευή,Έλεγχος,Ιστορικό,Πλυντήριο ρούχων,Ψυγείο,AR",
-    "description": "Σαρώστε την ετικέτα ή γράψτε το μοντέλο. Επιλέξτε συσκευή και ημερομηνία επόμενου ελέγχου.\n\nΧρησιμοποιήστε την κάμερα σε υποστηριζόμενες συσκευές ή εισάγετε χειροκίνητα λεπτομέρειες μοντέλου. Ορίστε μια ημερομηνία επιθεώρησης και να κρατήσει ένα ιστορικό παρατηρήσεων. Τοποθετήστε τους δικούς σας δείκτες AR σε ανιχνευμένες επιφάνειες.\n\nΤο δωρεάν σχέδιο περιλαμβάνει τρεις εγγραφές συσκευών. Pro προσθέτει απεριόριστες εγγραφές και PDF εξαγωγή. Pro επίσης, ομαδοποιεί συσκευές ανά τοποθεσία.\n\nΠολιτική απορρήτου https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nΌροι Χρήσης (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Σαρώστε την ετικέτα ή γράψτε το μοντέλο. Επιλέξτε συσκευή και ημερομηνία επόμενου ελέγχου.\n\nΚαταχωρίστε τρεις συσκευές δωρεάν. Το Pro προσφέρει απεριόριστες εγγραφές και αναφορές PDF. Το Property Pro ομαδοποιεί επίσης τις συσκευές ανά τοποθεσία.\n\nΠολιτική απορρήτου https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nΌροι Χρήσης (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "gu-IN": {
     "name": "FixLens AR",
     "keywords": "ઉપકરણ,તપાસ,ઇતિહાસ,વોશિંગ મશીન,ફ્રિજ,AR",
-    "description": "લેબલ સ્કૅન કરો અથવા મોડેલ લખો. ઉપકરણ પસંદ કરી આગામી તપાસની તારીખ નક્કી કરો.\n\nસમર્થિત ઉપકરણો પર કેમેરાનો ઉપયોગ કરો અથવા મેન્યુઅલી મોડેલ વિગતો દાખલ કરો. નિરીક્ષણ તારીખ સેટ કરો અને અવલોકનોના ઇતિહાસ રાખો. શોધાયેલ સપાટીઓ પર તમારા પોતાના એઆર માર્કર્સ મૂકો.\n\nમફત યોજના ત્રણ ઉપકરણ રેકોર્ડ સમાવેશ થાય છે. પ્રો અમર્યાદિત રેકોર્ડ અને પીડીએફ નિકાસ ઉમેરે છે. મિલકત પ્રો પણ સ્થાન દ્વારા ઉપકરણો જૂથો.\n\nગોપનીયતા નીતિ https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nઉપયોગની શરતો ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "લેબલ સ્કૅન કરો અથવા મોડેલ લખો. ઉપકરણ પસંદ કરી આગામી તપાસની તારીખ નક્કી કરો.\n\nત્રણ ઉપકરણોની નોંધ મફત છે. Pro માં અમર્યાદિત નોંધો અને PDF રિપોર્ટ મળે છે. Property Pro માં સ્થળ પ્રમાણે ઉપકરણો ગોઠવી શકાય છે.\n\nગોપનીયતા નીતિ https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nઉપયોગની શરતો ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "he": {
     "name": "FixLens AR",
     "keywords": "מכשיר,בדיקה,היסטוריה,מכונת כביסה,מדיח כלים,מקרר,דוד,AR",
-    "description": "סרקו את התווית או הזינו את הדגם. בחרו מכשיר ותאריך לבדיקה הבאה.\n\nהשתמש במצלמה במכשירים הנתמכות או הזן פרטי מודל באופן ידני.קבע תאריך בדיקה ולשמור על היסטוריה של תצפיות.מקם את סמנים AR משלך על פני השטח שזוהו.\n\nהתוכנית החינמית כוללת שלושה רשומות של יישומים. Pro מוסיף רשומות בלתי מוגבלות ו- PDF לייצא נכסים Pro קבוצות גם מכשירים על ידי מיקום.\n\nמדיניות הפרטיות https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nתנאי שימוש (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "סרקו את התווית או הזינו את הדגם. בחרו מכשיר ותאריך לבדיקה הבאה.\n\nניתן לרשום שלושה מכשירים בחינם. Pro כולל רשומות ללא הגבלה ודוחות PDF. עם Property Pro אפשר גם לקבץ מכשירים לפי מיקום.\n\nמדיניות הפרטיות https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nתנאי שימוש (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "hi": {
     "name": "FixLens AR",
     "keywords": "उपकरण,निरीक्षण,इतिहास,वॉशिंग मशीन,AR",
-    "description": "मॉडल का लेबल स्कैन करें या उसे लिखें। उपकरण चुनें और अगली जाँच की तारीख तय करें।\n\nसमर्थित उपकरणों पर कैमरे का उपयोग करें या मैन्युअल रूप से मॉडल विवरण दर्ज करें। एक निरीक्षण तिथि निर्धारित करें और अवलोकनों का इतिहास रखें। पता लगाया गया सतहों पर अपने खुद के AR मार्कर रखें।\n\nमुफ्त योजना में तीन उपकरण रिकॉर्ड शामिल हैं। प्रो असीमित रिकॉर्ड और पीडीएफ निर्यात जोड़ता है। संपत्ति प्रो भी स्थान के माध्यम से उपकरणों को समूहित करता है।\n\nगोपनीयता नीति https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nउपयोग की शर्तें (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "मॉडल का लेबल स्कैन करें या उसे लिखें। उपकरण चुनें और अगली जाँच की तारीख तय करें।\n\nतीन उपकरणों का रिकॉर्ड मुफ़्त रखें। Pro में असीमित रिकॉर्ड और PDF रिपोर्ट मिलती हैं। Property Pro में जगह के अनुसार उपकरण भी समूहित कर सकते हैं।\n\nगोपनीयता नीति https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nउपयोग की शर्तें (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "hu": {
     "name": "FixLens AR",
     "keywords": "Készülék,Ellenőrzés,Előzmények,Mosógép,Mosogatógép,Hűtőszekrény,Kazán,Modell,Naptár",
-    "description": "Olvassa be a címkét vagy írja be a modellt. Válassza ki a készüléket és a következő ellenőrzés napját.\n\nHasználja a kamerát támogatott eszközökön, vagy adja meg a modell adatait manuálisan. Állítsa be a vizsgálati dátumot, és tartsa a megfigyelések történetét. Helyezze saját AR jelölők észlelt felületek.\n\nAz ingyenes terv három készülék rekordot tartalmaz. A Pro korlátlan rekordokat és PDF exportot ad hozzá. Property Pro a készülékek helyét is tartalmazza.\n\nAdatvédelmi irányelvek https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nFelhasználási feltételek (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Olvassa be a címkét vagy írja be a modellt. Válassza ki a készüléket és a következő ellenőrzés napját.\n\nHárom készülék ingyenesen rögzíthető. A Pro korlátlan bejegyzést és PDF-jelentéseket kínál. A Property Pro hely szerint is csoportosítja a készülékeket.\n\nAdatvédelmi irányelvek https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nFelhasználási feltételek (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "id": {
     "name": "FixLens AR",
     "keywords": "Peralatan,Pemeriksaan,Riwayat,Mesin cuci,Mesin pencuci piring,Kulkas,Ketel,Model,Kalender,AR",
-    "description": "Pindai label atau ketik modelnya. Pilih peralatan dan tanggal pemeriksaan berikutnya.\n\nGunakan kamera pada perangkat yang didukung atau masukkan rincian model secara manual. Atur tanggal inspeksi dan jaga riwayat pengamatan. Tempatkan penanda AR Anda sendiri pada permukaan terdeteksi.\n\nRencana gratis termasuk tiga catatan peralatan Pro menambahkan catatan tak terbatas dan ekspor PDF Properti Pro juga kelompok yang akan dipasangkan oleh lokasi\n\nKebijakan privasi https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nKetentuan penggunaan (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Pindai label atau ketik modelnya. Pilih peralatan dan tanggal pemeriksaan berikutnya.\n\nCatat tiga peralatan secara gratis. Pro menyediakan catatan tanpa batas dan laporan PDF. Property Pro juga mengelompokkan peralatan berdasarkan lokasi.\n\nKebijakan privasi https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nKetentuan penggunaan (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "it": {
     "name": "FixLens AR",
     "keywords": "Apparecchio,Controllo,Cronologia,Lavatrice,Lavastoviglie,Frigorifero,Caldaia,Modello,Calendario,AR",
-    "description": "Scansiona o inserisci il modello. Scegli l’apparecchio e la data del prossimo controllo.\n\nUtilizzare la fotocamera su dispositivi supportati o inserire manualmente i dettagli del modello. Impostare una data di ispezione e mantenere una cronologia delle osservazioni.\n\nIl piano gratuito comprende tre documenti di elettrodomestici. Pro aggiunge record illimitati e l'esportazione PDF.\n\nInformativa sulla privacy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTermini di utilizzo (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scansiona o inserisci il modello. Scegli l’apparecchio e la data del prossimo controllo.\n\nRegistra tre apparecchi gratis. Pro offre registrazioni illimitate e report PDF. Property Pro raggruppa anche gli apparecchi per luogo.\n\nInformativa sulla privacy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTermini di utilizzo (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ja": {
     "name": "FixLens AR",
     "keywords": "機器,点検,履歴,洗濯機,食器洗い機,冷蔵庫,ボイラー,型番,カレンダー,AR",
-    "description": "ラベルを読み取るか型番を入力し、機器を選んで次の点検日を設定できます。\n\nサポートされているデバイスでカメラを使うか、モデルの詳細を手動で入力してください。 検査日を設定し、観察履歴を保持します。 検出された表面に独自のARマーカーを配置します。\n\n無料プランには3つのアプライアンスレコードが含まれています。 Proは無制限のレコードとPDFエクスポートを追加します。 プロパティProは、位置別にアプライアンスをグループ化します。\n\nプライバシーポリシー https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n利用規約 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "ラベルを読み取るか型番を入力し、機器を選んで次の点検日を設定できます。\n\n3台まで無料で登録できます。Pro では登録台数が無制限になり、PDF レポートを作成できます。Property Pro では場所別のグループ分けも可能です。\n\nプライバシーポリシー https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n利用規約 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "kn-IN": {
     "name": "FixLens AR",
     "keywords": "ಉಪಕರಣ,ಪರಿಶೀಲನೆ,ಇತಿಹಾಸ,ವಾಷಿಂಗ್ ಮೆಷಿನ್",
-    "description": "ಲೇಬಲ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಮಾದರಿ ನಮೂದಿಸಿ. ಉಪಕರಣ ಆಯ್ಕೆಮಾಡಿ ಮುಂದಿನ ತಪಾಸಣೆ ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿ.\n\nಬೆಂಬಲಿತ ಸಾಧನಗಳಲ್ಲಿ ಕ್ಯಾಮೆರಾವನ್ನು ಬಳಸಿ ಅಥವಾ ಮಾದರಿ ವಿವರಗಳನ್ನು ಕೈಯಿಂದ ನಮೂದಿಸಿ. ಪರಿಶೀಲನಾ ದಿನಾಂಕವನ್ನು ಹೊಂದಿಸಿ ಮತ್ತು ವೀಕ್ಷಣೆಗಳ ಇತಿಹಾಸವನ್ನು ಇರಿಸಿ. ಪತ್ತೆಹಚ್ಚಿದ ಮೇಲ್ಮೈಗಳಲ್ಲಿ ನಿಮ್ಮ ಸ್ವಂತ ಎಆರ್ ಗುರುತುಗಳನ್ನು ಇರಿಸಿ.\n\nಉಚಿತ ಯೋಜನೆ ಮೂರು ಉಪಕರಣಗಳ ದಾಖಲೆಗಳನ್ನು ಒಳಗೊಂಡಿದೆ. ಪ್ರೊ ಅನಿಯಮಿತ ದಾಖಲೆಗಳನ್ನು ಮತ್ತು ಪಿಡಿಎಫ್ ರಫ್ತನ್ನು ಸೇರಿಸುತ್ತದೆ. ಆಸ್ತಿ ಪ್ರೊ ಸ್ಥಳದ ಪ್ರಕಾರ ಉಪಕರಣಗಳನ್ನು ಸಹ ಗುಂಪು ಮಾಡುತ್ತದೆ.\n\nಗೌಪ್ಯತೆ ನೀತಿ https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nಬಳಕೆಯ ನಿಯಮಗಳು ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "ಲೇಬಲ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಮಾದರಿ ನಮೂದಿಸಿ. ಉಪಕರಣ ಆಯ್ಕೆಮಾಡಿ ಮುಂದಿನ ತಪಾಸಣೆ ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿ.\n\nಮೂರು ಉಪಕರಣಗಳ ದಾಖಲೆ ಉಚಿತ. Pro ನಲ್ಲಿ ಮಿತಿಯಿಲ್ಲದ ದಾಖಲೆಗಳು ಮತ್ತು PDF ವರದಿಗಳು ಲಭ್ಯ. Property Pro ನಲ್ಲಿ ಸ್ಥಳದ ಪ್ರಕಾರ ಉಪಕರಣಗಳನ್ನು ಗುಂಪು ಮಾಡಬಹುದು.\n\nಗೌಪ್ಯತೆ ನೀತಿ https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nಬಳಕೆಯ ನಿಯಮಗಳು ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ko": {
     "name": "FixLens AR",
     "keywords": "기기,점검,기록,세탁기,식기세척기,냉장고,보일러,모델,달력,AR",
-    "description": "라벨을 스캔하거나 모델을 입력하세요. 기기를 선택하고 다음 점검 날짜를 정하세요.\n\n지원되는 장치에 사진기를 사용하거나 모형 세부사항을 수동으로 입력하십시오. 검사 날짜를 놓고 관측의 역사를 지킵니다. 검출한 표면에 당신의 자신의 AR 감적을 둡니다.\n\n무료 플랜에는 세 개의 가전 레코드가 포함되어 있습니다. Pro는 무제한 레코드와 PDF 내보내기를 추가합니다. 속성 프로도 그룹 기기를 위치에 의해 제공합니다.\n\n개인정보 처리방침 https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n이용 약관 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "라벨을 스캔하거나 모델을 입력하세요. 기기를 선택하고 다음 점검 날짜를 정하세요.\n\n기기 3대까지 무료로 등록할 수 있습니다. Pro는 무제한 등록과 PDF 보고서를 제공합니다. Property Pro에서는 위치별로 기기를 그룹화할 수도 있습니다.\n\n개인정보 처리방침 https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\n이용 약관 (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ms": {
     "name": "FixLens AR",
     "keywords": "Peralatan,Pemeriksaan,Sejarah,Mesin basuh,Mesin basuh pinggan,Peti sejuk,Dandang,Model,Kalendar,AR",
-    "description": "Imbas label atau taip model. Pilih peralatan dan tarikh pemeriksaan seterusnya.\n\nGunakan kamera pada perangkat yang didukung atau masukkan detail model secara manual. Atur tanggal pemeriksaan dan jaga riwayat pengamatan. Tempatkan penanda AR anda sendiri di permukaan yang terdeteksi.\n\nRencana bebasnya adalah 3 catatan peralatan.\n\nDasar privasi https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nSyarat penggunaan (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Imbas label atau taip model. Pilih peralatan dan tarikh pemeriksaan seterusnya.\n\nDaftar tiga peralatan secara percuma. Pro menawarkan rekod tanpa had dan laporan PDF. Property Pro juga mengumpulkan peralatan mengikut lokasi.\n\nDasar privasi https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nSyarat penggunaan (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ml-IN": {
     "name": "FixLens AR",
     "keywords": "ഉപകരണം,പരിശോധന,ചരിത്രം,വാഷിംഗ് മെഷീൻ",
-    "description": "ലേബൽ സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ മോഡൽ നൽകുക. ഉപകരണവും അടുത്ത പരിശോധനയുടെ തീയതിയും തിരഞ്ഞെടുക്കുക.\n\nപിന്തുണയ്ക്കുന്ന ഉപകരണങ്ങളിൽ ക്യാമറ ഉപയോഗിക്കുക അല്ലെങ്കിൽ മോഡൽ വിശദാംശങ്ങൾ സ്വമേധയാ നൽകുക. ഒരു പരിശോധന തീയതി സജ്ജമാക്കുക, നിരീക്ഷണങ്ങളുടെ ചരിത്രം സൂക്ഷിക്കുക. കണ്ടെത്തിയ ഉപരിതലങ്ങളിൽ നിങ്ങളുടെ സ്വന്തം എആർ മാർക്കറുകൾ സ്ഥാപിക്കുക.\n\nസൌജന്യ പ്ലാൻ മൂന്ന് ഉപകരണങ്ങൾ റെക്കോർഡുകൾ ഉൾപ്പെടുന്നു. പ്രോ പരിധിയില്ലാത്ത റെക്കോർഡുകളും പിഡിഎഫ് കയറ്റുമതിയും ചേർക്കുന്നു. പ്രോപ്പർട്ടി പ്രോ ലൊക്കേഷൻ അനുസരിച്ച് ഉപകരണങ്ങളും ഗ്രൂപ്പുചെയ്യുന്നു.\n\nസ്വകാര്യതാ നയം https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nഉപയോഗ നിബന്ധനകൾ ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "ലേബൽ സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ മോഡൽ നൽകുക. ഉപകരണവും അടുത്ത പരിശോധനയുടെ തീയതിയും തിരഞ്ഞെടുക്കുക.\n\nമൂന്ന് ഉപകരണങ്ങൾ സൗജന്യമായി ചേർക്കാം. Pro ഉപയോഗിച്ച് പരിധിയില്ലാത്ത രേഖകളും PDF റിപ്പോർട്ടുകളും ലഭിക്കും. Property Pro ഉപയോഗിച്ച് സ്ഥലം അനുസരിച്ച് ഉപകരണങ്ങൾ തരംതിരിക്കാം.\n\nസ്വകാര്യതാ നയം https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nഉപയോഗ നിബന്ധനകൾ ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "mr-IN": {
     "name": "FixLens AR",
     "keywords": "उपकरण,तपासणी,इतिहास,वॉशिंग मशीन,AR",
-    "description": "लेबल स्कॅन करा किंवा मॉडेल लिहा. उपकरण निवडा आणि पुढील तपासणीची तारीख ठरवा.\n\nसमर्थित उपकरणांवर कॅमेरा वापरा किंवा मॉडेल तपशील हाताने प्रविष्ट करा. तपासणीची तारीख सेट करा आणि निरीक्षणांचा इतिहास ठेवा. शोधलेल्या पृष्ठभागावर आपले स्वतःचे एआर मार्कर ठेवा.\n\nमोफत योजना तीन उपकरणे रेकॉर्ड समावेश आहे. प्रो अमर्यादित रेकॉर्ड आणि पीडीएफ निर्यात जोडते. मालमत्ता प्रो देखील स्थानानुसार उपकरणे गट.\n\nगोपनीयता धोरण https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nवापराच्या अटी ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "लेबल स्कॅन करा किंवा मॉडेल लिहा. उपकरण निवडा आणि पुढील तपासणीची तारीख ठरवा.\n\nतीन उपकरणांच्या नोंदी मोफत आहेत. Pro मध्ये अमर्याद नोंदी आणि PDF अहवाल मिळतात. Property Pro मध्ये ठिकाणानुसार उपकरणांचे गटही करता येतात.\n\nगोपनीयता धोरण https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nवापराच्या अटी ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "nb": {
     "name": "FixLens AR",
     "keywords": "Apparat,Kontroll,Historikk,Vaskemaskin,Oppvaskmaskin,Kjøleskap,Varmekjele,Modell,Kalender,AR",
-    "description": "Skann etiketten eller skriv inn modellen. Velg apparat og dato for neste kontroll.\n\nBruk kameraet på støttede enheter eller skriv inn modelldetaljer manuelt. Velg en inspeksjonsdato og behold en historie over observasjoner. Plasser dine egne AR-markører på detekterte overflater.\n\nDen gratis planen inkluderer tre apparatposter. Pro legger til ubegrensede poster og PDF eksport. Eiendom Pro grupperer også apparater etter plassering.\n\nPersonvernerklæring https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nBruksvilkår (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Skann etiketten eller skriv inn modellen. Velg apparat og dato for neste kontroll.\n\nRegistrer tre apparater gratis. Pro gir ubegrenset registrering og PDF-rapporter. Property Pro grupperer også apparater etter sted.\n\nPersonvernerklæring https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nBruksvilkår (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "or-IN": {
     "name": "FixLens AR",
     "keywords": "ଉପକରଣ,ଯାଞ୍ଚ,ଇତିହାସ,ୱାଶିଂ ମେସିନ୍,AR",
-    "description": "ଲେବଲ୍ ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ମଡେଲ୍ ଲେଖନ୍ତୁ। ଉପକରଣ ଓ ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ ତାରିଖ ବାଛନ୍ତୁ।\n\nସମର୍ଥିତ ଡିଭାଇସରେ କ୍ଯ଼ାମେରା ବ୍ଯ଼ବହାର କରନ୍ତୁ କିମ୍ବା ମଡେଲ୍ ବିବରଣୀକୁ ହସ୍ତଚାଳିତ ଭାବରେ ପ୍ରବେଶ କରାନ୍ତୁ। ଏକ ଯାଞ୍ଚ ତାରିଖ ସେଟ କରନ୍ତୁ ଏବଂ ପର୍ଯ୍ଯ଼ବେକ୍ଷଣର ଇତିହାସ ରଖନ୍ତୁ। ଚିହ୍ନଟ ହୋଇଥିବା ପୃଷ୍ଠରେ ନିଜର ଏ. ଆର୍. ମାର୍କର୍ ରଖନ୍ତୁ |\n\nମାଗଣା ଯୋଜନାରେ ତିନୋଟି ଉପକରଣ ରେକର୍ଡ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି. ପ୍ରୋ ଅସୀମିତ ରେକର୍ଡ ଯୋଗ କରେ ଏବଂ ପିଡିଏଫ ରପ୍ତାନି. ସମ୍ପତ୍ତି ପ୍ରୋ ସ୍ଥାନ ଅନୁଯାଯ଼ୀ ଉପକରଣଗୁଡ଼ିକୁ ମଧ୍ଯ଼ ଗୋଷ୍ଠୀ କରେ |\n\nଗୋପନୀଯ଼ତା ନୀତି https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nବ୍ଯ଼ବହାର ସର୍ତ୍ତାବଳୀ ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "ଲେବଲ୍ ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ମଡେଲ୍ ଲେଖନ୍ତୁ। ଉପକରଣ ଓ ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ ତାରିଖ ବାଛନ୍ତୁ।\n\nତିନୋଟି ଉପକରଣର ରେକର୍ଡ ମାଗଣା। Pro ରେ ଅସୀମିତ ରେକର୍ଡ ଏବଂ PDF ରିପୋର୍ଟ ମିଳେ। Property Pro ରେ ସ୍ଥାନ ଅନୁସାରେ ଉପକରଣଗୁଡ଼ିକୁ ସଜାଇ ପାରିବେ।\n\nଗୋପନୀଯ଼ତା ନୀତି https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nବ୍ଯ଼ବହାର ସର୍ତ୍ତାବଳୀ ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "pl": {
     "name": "FixLens AR",
     "keywords": "Urządzenie,Przegląd,Historia,Pralka,Zmywarka,Lodówka,Kocioł,Model,Kalendarz,AR",
-    "description": "Zeskanuj lub wpisz model. Wybierz urządzenie i datę kolejnego przeglądu.\n\nUżyj kamery na obsługiwanych urządzeniach lub wprowadź dane modelu ręcznie. Ustaw datę inspekcji i zachowaj historię obserwacji. Umieść własne markery AR na wykrytych powierzchniach.\n\nDarmowy plan zawiera trzy rekordy urządzeń. Pro dodaje nieograniczone rekordy i eksport PDF. Property Pro również grupy urządzeń według lokalizacji.\n\nPolityka prywatności https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nWarunki korzystania (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Zeskanuj lub wpisz model. Wybierz urządzenie i datę kolejnego przeglądu.\n\nDodaj trzy urządzenia bezpłatnie. Pro oferuje nieograniczoną liczbę wpisów i raporty PDF. Property Pro umożliwia też grupowanie urządzeń według lokalizacji.\n\nPolityka prywatności https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nWarunki korzystania (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "pt-BR": {
     "name": "FixLens AR",
     "keywords": "Aparelho,Inspeção,Histórico,Lavadora,Lava-louças,Geladeira,Caldeira,Modelo,Calendário,AR",
-    "description": "Leia a etiqueta ou digite o modelo. Escolha o aparelho e a data da próxima inspeção.\n\nUse a câmera em dispositivos suportados ou digite detalhes do modelo manualmente, defina uma data de inspeção e mantenha um histórico de observações, coloque seus próprios marcadores de AR em superfícies detectadas.\n\nO plano livre inclui três registros de aparelhos, Pro adiciona registros ilimitados e exportação de PDF, Pro também agrupa aparelhos por localização.\n\nPolítica de privacidade https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTermos de uso (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Leia a etiqueta ou digite o modelo. Escolha o aparelho e a data da próxima inspeção.\n\nCadastre três aparelhos grátis. Pro oferece registros ilimitados e relatórios em PDF. Property Pro também agrupa os aparelhos por local.\n\nPolítica de privacidade https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTermos de uso (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "pt-PT": {
     "name": "FixLens AR",
     "keywords": "Aparelho,Inspeção,Histórico,Máquina de lavar roupa,Máquina de lavar louça,Frigorífico,Modelo",
-    "description": "Leia a etiqueta ou introduza o modelo. Escolha o aparelho e a data da próxima inspeção.\n\nUse a câmera em dispositivos suportados ou digite os detalhes do modelo manualmente. Defina uma data de inspeção e mantenha um histórico de observações. Coloque seus próprios marcadores de AR em superfícies detectadas.\n\nO plano gratuito inclui três registros de aparelhos. Pro adiciona registros ilimitados e exportação de PDF. Pro propriedade também agrupa aparelhos por localização.\n\nPolítica de Privacidade https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nCondições de utilização (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Leia a etiqueta ou introduza o modelo. Escolha o aparelho e a data da próxima inspeção.\n\nRegiste três aparelhos gratuitamente. Pro oferece registos ilimitados e relatórios em PDF. Property Pro também agrupa os aparelhos por localização.\n\nPolítica de Privacidade https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nCondições de utilização (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "pa-IN": {
     "name": "FixLens AR",
     "keywords": "ਉਪਕਰਣ,ਜਾਂਚ,ਇਤਿਹਾਸ,ਵਾਸ਼ਿੰਗ ਮਸ਼ੀਨ,ਮਾਡਲ",
-    "description": "ਲੇਬਲ ਸਕੈਨ ਕਰੋ ਜਾਂ ਮਾਡਲ ਲਿਖੋ। ਉਪਕਰਣ ਚੁਣੋ ਅਤੇ ਅਗਲੀ ਜਾਂਚ ਦੀ ਤਾਰੀਖ ਤੈਅ ਕਰੋ।\n\nਸਹਾਇਕ ਡਿਵਾਈਸਾਂ ' ਤੇ ਕੈਮਰੇ ਦੀ ਵਰਤੋਂ ਕਰੋ ਜਾਂ ਮਾਡਲ ਵੇਰਵੇ ਹੱਥੀਂ ਦਰਜ ਕਰੋ. ਇੱਕ ਨਿਰੀਖਣ ਮਿਤੀ ਸੈਟ ਕਰੋ ਅਤੇ ਨਿਰੀਖਣਾਂ ਦਾ ਇਤਿਹਾਸ ਰੱਖੋ. ਪਤਾ ਲੱਗੀਆਂ ਸਤਹਾਂ ' ਤੇ ਆਪਣੇ ਏਆਰ ਮਾਰਕਰ ਲਗਾਓ\n\nਮੁਫ਼ਤ ਯੋਜਨਾ ਵਿੱਚ ਤਿੰਨ ਉਪਕਰਣ ਰਿਕਾਰਡ ਸ਼ਾਮਲ ਹਨ. ਪ੍ਰੋ ਬੇਅੰਤ ਰਿਕਾਰਡ ਅਤੇ ਪੀਡੀਐਫ ਨਿਰਯਾਤ ਜੋਡ਼ਦਾ ਹੈ. ਪ੍ਰਾਪਰਟੀ ਪ੍ਰੋ ਸਥਾਨ ਦੁਆਰਾ ਉਪਕਰਣਾਂ ਨੂੰ ਵੀ ਸਮੂਹ ਕਰਦਾ ਹੈ.\n\nਗੋਪਨੀਯਤਾ ਨੀਤੀ https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "ਲੇਬਲ ਸਕੈਨ ਕਰੋ ਜਾਂ ਮਾਡਲ ਲਿਖੋ। ਉਪਕਰਣ ਚੁਣੋ ਅਤੇ ਅਗਲੀ ਜਾਂਚ ਦੀ ਤਾਰੀਖ ਤੈਅ ਕਰੋ।\n\nਤਿੰਨ ਉਪਕਰਣਾਂ ਦੇ ਰਿਕਾਰਡ ਮੁਫ਼ਤ ਹਨ। Pro ਵਿੱਚ ਬੇਅੰਤ ਰਿਕਾਰਡ ਅਤੇ PDF ਰਿਪੋਰਟਾਂ ਮਿਲਦੀਆਂ ਹਨ। Property Pro ਵਿੱਚ ਥਾਂ ਮੁਤਾਬਕ ਉਪਕਰਣਾਂ ਦੇ ਸਮੂਹ ਵੀ ਬਣਾ ਸਕਦੇ ਹੋ।\n\nਗੋਪਨੀਯਤਾ ਨੀਤੀ https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ro": {
     "name": "FixLens AR",
     "keywords": "Aparat,Inspecție,Istoric,Mașină de spălat rufe,Mașină de spălat vase,Frigider,Centrală,Model",
-    "description": "Scanează eticheta sau introdu modelul. Alege aparatul și data următoarei inspecții.\n\nUtilizaţi camera pe dispozitive acceptate sau introduceţi manual detaliile modelului. Setaţi data inspecţiei şi păstraţi un istoric de observaţii. Plasaţi propriile markeri AR pe suprafeţele detectate.\n\nPlanul gratuit include trei înregistrări de aparate. Pro adaugă înregistrări nelimitate și export PDF. Proprietate Pro, de asemenea, grupuri electrocasnice după locație.\n\nPolitica de confidențialitate https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTermeni de utilizare (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Scanează eticheta sau introdu modelul. Alege aparatul și data următoarei inspecții.\n\nÎnregistrează gratuit trei aparate. Pro include înregistrări nelimitate și rapoarte PDF. Property Pro grupează aparatele și după locație.\n\nPolitica de confidențialitate https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTermeni de utilizare (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ru": {
     "name": "FixLens AR",
     "keywords": "Прибор,Осмотр,История,Стиральная машина,Холодильник,AR",
-    "description": "Отсканируйте этикетку или введите модель. Выберите прибор и дату следующего осмотра.\n\nИспользуйте камеру на поддерживаемых устройствах или введите детали модели вручную. Установите дату осмотра и сохраните историю наблюдений. Поместите собственные AR-маркеры на обнаруженные поверхности.\n\nБесплатный план включает в себя три записи приборов. Pro добавляет неограниченные записи и экспорт PDF. Property Pro также группирует приборы по местоположению.\n\nПолитика конфиденциальности https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nУсловия использования (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Отсканируйте этикетку или введите модель. Выберите прибор и дату следующего осмотра.\n\nДобавьте три прибора бесплатно. Pro даёт неограниченное число записей и отчёты PDF. Property Pro также группирует приборы по месту установки.\n\nПолитика конфиденциальности https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nУсловия использования (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "sk": {
     "name": "FixLens AR",
     "keywords": "Spotrebič,Kontrola,História,Práčka,Umývačka riadu,Chladnička,Kotol,Model,Kalendár,AR",
-    "description": "Načítajte štítok alebo zadajte model. Vyberte spotrebič a dátum ďalšej kontroly.\n\nPoužite kameru na podporovaných zariadeniach alebo zadajte detaily modelu ručne. Nastavte dátum kontroly a uchovajte si históriu pozorovaní. Umiestnite vlastné AR markery na detekované povrchy.\n\nV bezplatnom pláne sú zahrnuté tri záznamy spotrebičov. Pro pridáva neobmedzené záznamy a PDF export. Property Pro tiež skupiny spotrebiče podľa lokality.\n\nOchrana osobných údajov https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nPodmienky používania (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Načítajte štítok alebo zadajte model. Vyberte spotrebič a dátum ďalšej kontroly.\n\nTri spotrebiče si môžete zaregistrovať zadarmo. Pro ponúka neobmedzené záznamy a správy PDF. Property Pro navyše zoskupuje spotrebiče podľa miesta.\n\nOchrana osobných údajov https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nPodmienky používania (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "sl": {
     "name": "FixLens AR",
     "keywords": "Naprava,Pregled,Zgodovina,Pralni stroj,Pomivalni stroj,Hladilnik,Kotel,Model,Koledar,AR",
-    "description": "Skenirajte oznako ali vnesite model. Izberite napravo in datum naslednjega pregleda.\n\nUporabite kamero na podprtih napravah ali pa ročno vnesite podatke o modelu. Nastavite datum pregleda in imejte zgodovino opazovanj. Namestite lastne oznake AR na zaznane površine.\n\nBrezplačen načrt vključuje tri zapise aparata. Pro dodaja neomejene evidence in PDF izvoz. Property Pro tudi skupine aparatov po lokaciji.\n\nPravilnik o zasebnosti https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nPogoji uporabe (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Skenirajte oznako ali vnesite model. Izberite napravo in datum naslednjega pregleda.\n\nBrezplačno dodajte tri naprave. Pro ponuja neomejene zapise in poročila PDF. Property Pro omogoča tudi združevanje naprav po lokaciji.\n\nPravilnik o zasebnosti https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nPogoji uporabe (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "es-MX": {
     "name": "FixLens AR",
     "keywords": "Aparato,Revisión,Historial,Lavadora,Lavavajillas,Frigorífico,Caldera,Modelo,Calendario,AR",
-    "description": "Escanea el modelo o escríbelo. Selecciona el aparato y fija la fecha de la próxima revisión.\n\nUtilice la cámara en dispositivos compatibles o introduzca los detalles del modelo manualmente. Establezca una fecha de inspección y mantenga un historial de observaciones. Coloque sus propios marcadores AR en superficies detectadas.\n\nEl plan gratuito incluye tres registros de los implementos. Pro añade registros ilimitados y exportación PDF. Property Pro también agrupa electrodomésticos por ubicación.\n\nPolítica de privacidad https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTérminos de uso (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Escanea el modelo o escríbelo. Selecciona el aparato y fija la fecha de la próxima revisión.\n\nRegistra tres aparatos gratis. Pro ofrece registros ilimitados e informes en PDF. Property Pro también permite agrupar los aparatos por ubicación.\n\nPolítica de privacidad https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTérminos de uso (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "es-ES": {
     "name": "FixLens AR",
     "keywords": "Aparato,Revisión,Historial,Lavadora,Lavavajillas,Frigorífico,Caldera,Modelo,Calendario,AR",
-    "description": "Escanea el modelo o escríbelo. Selecciona el aparato y fija la fecha de la próxima revisión.\n\nUtilice la cámara en dispositivos compatibles o introduzca los detalles del modelo manualmente. Establezca una fecha de inspección y mantenga un historial de observaciones. Coloque sus propios marcadores AR en superficies detectadas.\n\nEl plan gratuito incluye tres registros de los implementos. Pro añade registros ilimitados y exportación PDF. Property Pro también agrupa electrodomésticos por ubicación.\n\nPolítica de privacidad https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTérminos de uso (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Escanea el modelo o escríbelo. Selecciona el aparato y fija la fecha de la próxima revisión.\n\nRegistra tres aparatos gratis. Pro ofrece registros ilimitados e informes en PDF. Property Pro también permite agrupar los aparatos por ubicación.\n\nPolítica de privacidad https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nTérminos de uso (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "sv": {
     "name": "FixLens AR",
     "keywords": "Apparat,Kontroll,Historik,Tvättmaskin,Diskmaskin,Kylskåp,Värmepanna,Modell,Kalender,AR",
-    "description": "Skanna etiketten eller skriv in modellen. Välj apparat och datum för nästa kontroll.\n\nAnvänd kameran på stödda enheter eller ange modelldetaljer manuellt. Ställ in ett inspektionsdatum och håll en historia av observationer. Placera dina egna AR-markörer på upptäckta ytor.\n\nDen fria planen innehåller tre apparatposter. Pro lägger till obegränsade register och PDF-export. Property Pro grupperar också apparater på plats.\n\nSekretesspolicy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nAnvändarvillkor (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Skanna etiketten eller skriv in modellen. Välj apparat och datum för nästa kontroll.\n\nRegistrera tre apparater gratis. Pro ger obegränsat antal poster och PDF-rapporter. Property Pro grupperar även apparater efter plats.\n\nSekretesspolicy https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nAnvändarvillkor (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ta-IN": {
     "name": "FixLens AR",
     "keywords": "சாதனம்,ஆய்வு,வரலாறு,சலவை இயந்திரம்,AR",
-    "description": "லேபிளை ஸ்கேன் செய்யவும் அல்லது மாதிரியை உள்ளிடவும். சாதனத்தையும் அடுத்த ஆய்வு தேதியையும் தேர்ந்தெடுக்கவும்.\n\nஆதரவு சாதனங்களில் கேமராவைப் பயன்படுத்தவும் அல்லது மாதிரி விவரங்களை கைமுறையாக உள்ளிடவும். ஆய்வு தேதியை அமைத்து அவதானிப்புகளின் வரலாற்றை வைத்திருங்கள். கண்டறியப்பட்ட மேற்பரப்புகளில் உங்கள் சொந்த AR குறிப்பான்களை வைக்கவும்.\n\nஇலவச திட்டத்தில் மூன்று உபகரண பதிவுகள் அடங்கும். ப்ரோ வரம்பற்ற பதிவுகளைச் சேர்க்கிறது மற்றும் PDF ஏற்றுமதி. சொத்து ப்ரோ இருப்பிடத்தின் அடிப்படையில் சாதனங்களையும் குழுவாகக் கொண்டுள்ளது.\n\nதனியுரிமைக் கொள்கை https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nபயன்பாட்டு விதிமுறைகள் ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "லேபிளை ஸ்கேன் செய்யவும் அல்லது மாதிரியை உள்ளிடவும். சாதனத்தையும் அடுத்த ஆய்வு தேதியையும் தேர்ந்தெடுக்கவும்.\n\nமூன்று சாதனங்களை இலவசமாகப் பதிவு செய்யலாம். Pro இல் வரம்பற்ற பதிவுகளும் PDF அறிக்கைகளும் கிடைக்கும். Property Pro இல் இடத்தின் அடிப்படையிலும் சாதனங்களைத் தொகுக்கலாம்.\n\nதனியுரிமைக் கொள்கை https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nபயன்பாட்டு விதிமுறைகள் ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "te-IN": {
     "name": "FixLens AR",
     "keywords": "పరికరం,తనిఖీ,చరిత్ర,వాషింగ్ మెషీన్,AR",
-    "description": "లేబుల్ స్కాన్ చేయండి లేదా మోడల్ నమోదు చేయండి. పరికరం మరియు తదుపరి తనిఖీ తేదీని ఎంచుకోండి.\n\nమద్దతు పరికరాల్లో కెమెరాను ఉపయోగించండి లేదా మాన్యువల్గా మోడల్ వివరాలను నమోదు చేయండి. తనిఖీ తేదీని సెట్ చేసి, పరిశీలనల చరిత్రను ఉంచండి. గుర్తించబడిన ఉపరితలాలపై మీ స్వంత AR మార్కర్లను ఉంచండి.\n\nఉచిత ప్రణాళికలో మూడు ఉపకరణాల రికార్డులు ఉన్నాయి. ప్రో అపరిమిత రికార్డులను మరియు PDF ఎగుమతిని జోడిస్తుంది. ప్రాపర్టీ ప్రో కూడా ప్రదేశాన్ని బట్టి పరికరాలను సమూహపరుస్తుంది.\n\nగోప్యతా విధానం https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nఉపయోగ నిబంధనలు ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "లేబుల్ స్కాన్ చేయండి లేదా మోడల్ నమోదు చేయండి. పరికరం మరియు తదుపరి తనిఖీ తేదీని ఎంచుకోండి.\n\nమూడు పరికరాలను ఉచితంగా నమోదు చేయండి. Pro లో అపరిమిత రికార్డులు మరియు PDF నివేదికలు లభిస్తాయి. Property Pro లో స్థలం ఆధారంగా పరికరాలను సమూహాలుగా ఉంచవచ్చు.\n\nగోప్యతా విధానం https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nఉపయోగ నిబంధనలు ( EULA ) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "th": {
     "name": "FixLens AR",
     "keywords": "เครื่องใช้,ตรวจสอบ,ประวัติ,ตู้เย็น,AR",
-    "description": "สแกนฉลากหรือพิมพ์รุ่น เลือกเครื่องใช้และวันที่ตรวจครั้งถัดไป\n\nใช้กล้องบนอุปกรณ์ที่รองรับ หรือป้อนรายละเอียดรุ่นด้วยตนเอง ตั้งค่าวันที่ตรวจสอบ และรักษาประวัติการสังเกต ให้ใส่เครื่องหมาย AR บนพื้นผิวที่ตรวจจับได้ของคุณ\n\nโครงการ ที่ อิสระ นี้ รวม ถึง การ บันทึก สิ่ง ของ เครื่อง ใช้ ต่าง ๆ สาม อย่าง.\n\nนโยบายความเป็นส่วนตัว https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nข้อกำหนดการใช้งาน (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "สแกนฉลากหรือพิมพ์รุ่น เลือกเครื่องใช้และวันที่ตรวจครั้งถัดไป\n\nบันทึกเครื่องใช้ได้ฟรี 3 เครื่อง Pro เพิ่มบันทึกได้ไม่จำกัดและออกรายงาน PDF ส่วน Property Pro ยังจัดกลุ่มเครื่องใช้ตามสถานที่ได้ด้วย\n\nนโยบายความเป็นส่วนตัว https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nข้อกำหนดการใช้งาน (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "tr": {
     "name": "FixLens AR",
     "keywords": "Cihaz,Kontrol,Geçmiş,Çamaşır makinesi,Bulaşık makinesi,Buzdolabı,Kazan,Model,Takvim,AR",
-    "description": "Model etiketini tara veya modeli gir. Cihazı ve sonraki kontrol tarihini seç.\n\nDesteklenen cihazlardaki kamerayı kullanın veya model ayrıntıları manuel olarak girin. Bir inceleme tarihi ayarlayın ve gözlemlerin tarihini tutun. Kendi AR işaretlerinizi tespit edilen yüzeylerde yerleştirin.\n\nÜcretsiz plan, üç cihaz kaydı içeriyor. Pro sınırsız kayıt ve PDF ihracat ekliyor. Emlak Pro ayrıca yer tarafından cihazlar da yer alıyor.\n\nGizlilik politikası https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nKullanım şartları (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Model etiketini tara veya modeli gir. Cihazı ve sonraki kontrol tarihini seç.\n\nÜç cihaz kaydı ücretsizdir. Pro sınırsız kayıt ve PDF raporları sunar. Property Pro ayrıca cihazları konuma göre gruplandırır.\n\nGizlilik politikası https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nKullanım şartları (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "uk": {
     "name": "FixLens AR",
     "keywords": "Прилад,Огляд,Історія,Пральна машина,Холодильник,Котел",
-    "description": "Зіскануйте етикетку або введіть модель. Виберіть прилад і дату наступного огляду.\n\nВикористовуйте камеру на підтриманих пристроях або введіть деталі моделі вручну. Встановіть дату перевірки та зберігайте історію спостережень. Помістіть власні AR маркери на виявлені поверхні.\n\nБезкоштовний тарифний план включає в себе три записи додатків. Про додає необмежені записи та експорт PDF. Крім того, компанія Pro також групує прилади за місцем розташування.\n\nПолітика конфіденційності https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nУмови використання (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Зіскануйте етикетку або введіть модель. Виберіть прилад і дату наступного огляду.\n\nДодайте три прилади безкоштовно. Pro пропонує необмежену кількість записів і PDF-звіти. Property Pro також групує прилади за місцем розташування.\n\nПолітика конфіденційності https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nУмови використання (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "ur-PK": {
     "name": "FixLens AR",
     "keywords": "آلہ,معائنہ,تاریخچہ,واشنگ مشین,ڈش واشر,فریج,بوائلر,ماڈل",
-    "description": "لیبل اسکین کریں یا ماڈل درج کریں۔ آلہ منتخب کریں اور اگلے معائنے کی تاریخ مقرر کریں۔\n\nمدد گار آلات یا داخلی تفصیلات پر کیمرے کا استعمال کريں\n\nآزاد منصوبہ میں تین انفنٹری ریکارڈ شامل ہیں. Pro لامحدود ریکارڈ اور پی ڈی ایف ایکسپورٹ۔ پروڈیوس کرنے والے پرو بھی گروپ کو جگہ کے ذریعے منظم کرتے ہیں۔\n\nرازداری کی پالیسی https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nاستعمال کی شرائط (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "لیبل اسکین کریں یا ماڈل درج کریں۔ آلہ منتخب کریں اور اگلے معائنے کی تاریخ مقرر کریں۔\n\nتین آلات کا ریکارڈ مفت رکھیں۔ Pro میں لامحدود ریکارڈ اور PDF رپورٹس دستیاب ہیں۔ Property Pro میں آلات کو مقام کے لحاظ سے بھی گروپ کیا جا سکتا ہے۔\n\nرازداری کی پالیسی https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nاستعمال کی شرائط (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "vi": {
     "name": "FixLens AR",
     "keywords": "Thiết bị,Kiểm tra,Lịch sử,Máy giặt,Máy rửa bát,Tủ lạnh,Nồi hơi,Mẫu máy,AR",
-    "description": "Quét nhãn hoặc nhập mẫu máy. Chọn thiết bị và ngày kiểm tra tiếp theo.\n\nDùng máy ảnh trên thiết bị được hỗ trợ hoặc nhập chi tiết mô hình. Đặt ngày tháng kiểm tra và giữ lịch sử quan sát. Đặt các điểm AR riêng trên bề mặt được phát hiện.\n\nKế hoạch miễn phí bao gồm ba đĩa thiết bị. Pro thêm dữ liệu không giới hạn và xuất khẩu PDF. Tính chất Pro cũng nhóm các thiết bị theo địa điểm.\n\nChính sách quyền riêng tư https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nĐiều khoản sử dụng (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    "description": "Quét nhãn hoặc nhập mẫu máy. Chọn thiết bị và ngày kiểm tra tiếp theo.\n\nGhi lại ba thiết bị miễn phí. Pro cho phép lưu không giới hạn và xuất báo cáo PDF. Property Pro còn hỗ trợ nhóm thiết bị theo vị trí.\n\nChính sách quyền riêng tư https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md\n\nĐiều khoản sử dụng (EULA) https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   }
 }

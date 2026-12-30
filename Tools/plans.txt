@@ -1,0 +1,45 @@
+en|Three appliance records are free. Pro adds unlimited records and PDF reports. Property Pro also groups appliances by location.
+ar|سجّل ثلاثة أجهزة مجانًا. يتيح Pro سجلات غير محدودة وتقارير PDF. يضيف Property Pro تجميع الأجهزة حسب الموقع.
+bn|তিনটি যন্ত্রের তথ্য বিনামূল্যে রাখুন। Pro-তে সীমাহীন রেকর্ড ও PDF রিপোর্ট পাবেন। Property Pro-তে স্থান অনুযায়ী যন্ত্র সাজাতে পারবেন।
+ca|Pots registrar tres aparells gratis. Pro ofereix registres il·limitats i informes PDF. Property Pro també agrupa els aparells per ubicació.
+zh-Hans|可免费记录三台设备。Pro 提供无限条记录和 PDF 报告。Property Pro 还可按地点对设备分组。
+zh-Hant|可免費記錄三台設備。Pro 提供無限筆紀錄及 PDF 報告。Property Pro 另可依地點將設備分組。
+hr|Tri zapisa uređaja su besplatna. Pro dodaje neograničene zapise i PDF izvješća. Property Pro omogućuje i grupiranje uređaja po lokaciji.
+cs|Tři záznamy spotřebičů jsou zdarma. Pro nabízí neomezené záznamy a zprávy PDF. Property Pro také seskupuje spotřebiče podle místa.
+da|Registrer tre apparater gratis. Pro giver ubegrænset registrering og PDF-rapporter. Property Pro grupperer også apparater efter placering.
+nl|Registreer gratis drie apparaten. Pro biedt onbeperkte registratie en PDF-rapporten. Met Property Pro groepeer je apparaten ook per locatie.
+fi|Tallenna kolme laitetta maksutta. Pro sisältää rajattomasti laitteita ja PDF-raportit. Property Pro ryhmittelee laitteet myös sijainnin mukaan.
+fr|Enregistrez trois appareils gratuitement. Pro permet un nombre illimité de fiches et des rapports PDF. Property Pro regroupe aussi les appareils par lieu.
+de|Drei Geräte sind kostenlos. Pro bietet unbegrenzte Einträge und PDF-Berichte. Mit Property Pro können Sie Geräte auch nach Standort gruppieren.
+el|Καταχωρίστε τρεις συσκευές δωρεάν. Το Pro προσφέρει απεριόριστες εγγραφές και αναφορές PDF. Το Property Pro ομαδοποιεί επίσης τις συσκευές ανά τοποθεσία.
+gu|ત્રણ ઉપકરણોની નોંધ મફત છે. Pro માં અમર્યાદિત નોંધો અને PDF રિપોર્ટ મળે છે. Property Pro માં સ્થળ પ્રમાણે ઉપકરણો ગોઠવી શકાય છે.
+he|ניתן לרשום שלושה מכשירים בחינם. Pro כולל רשומות ללא הגבלה ודוחות PDF. עם Property Pro אפשר גם לקבץ מכשירים לפי מיקום.
+hi|तीन उपकरणों का रिकॉर्ड मुफ़्त रखें। Pro में असीमित रिकॉर्ड और PDF रिपोर्ट मिलती हैं। Property Pro में जगह के अनुसार उपकरण भी समूहित कर सकते हैं।
+hu|Három készülék ingyenesen rögzíthető. A Pro korlátlan bejegyzést és PDF-jelentéseket kínál. A Property Pro hely szerint is csoportosítja a készülékeket.
+id|Catat tiga peralatan secara gratis. Pro menyediakan catatan tanpa batas dan laporan PDF. Property Pro juga mengelompokkan peralatan berdasarkan lokasi.
+it|Registra tre apparecchi gratis. Pro offre registrazioni illimitate e report PDF. Property Pro raggruppa anche gli apparecchi per luogo.
+ja|3台まで無料で登録できます。Pro では登録台数が無制限になり、PDF レポートを作成できます。Property Pro では場所別のグループ分けも可能です。
+kn|ಮೂರು ಉಪಕರಣಗಳ ದಾಖಲೆ ಉಚಿತ. Pro ನಲ್ಲಿ ಮಿತಿಯಿಲ್ಲದ ದಾಖಲೆಗಳು ಮತ್ತು PDF ವರದಿಗಳು ಲಭ್ಯ. Property Pro ನಲ್ಲಿ ಸ್ಥಳದ ಪ್ರಕಾರ ಉಪಕರಣಗಳನ್ನು ಗುಂಪು ಮಾಡಬಹುದು.
+ko|기기 3대까지 무료로 등록할 수 있습니다. Pro는 무제한 등록과 PDF 보고서를 제공합니다. Property Pro에서는 위치별로 기기를 그룹화할 수도 있습니다.
+ms|Daftar tiga peralatan secara percuma. Pro menawarkan rekod tanpa had dan laporan PDF. Property Pro juga mengumpulkan peralatan mengikut lokasi.
+ml|മൂന്ന് ഉപകരണങ്ങൾ സൗജന്യമായി ചേർക്കാം. Pro ഉപയോഗിച്ച് പരിധിയില്ലാത്ത രേഖകളും PDF റിപ്പോർട്ടുകളും ലഭിക്കും. Property Pro ഉപയോഗിച്ച് സ്ഥലം അനുസരിച്ച് ഉപകരണങ്ങൾ തരംതിരിക്കാം.
+mr|तीन उपकरणांच्या नोंदी मोफत आहेत. Pro मध्ये अमर्याद नोंदी आणि PDF अहवाल मिळतात. Property Pro मध्ये ठिकाणानुसार उपकरणांचे गटही करता येतात.
+nb|Registrer tre apparater gratis. Pro gir ubegrenset registrering og PDF-rapporter. Property Pro grupperer også apparater etter sted.
+or|ତିନୋଟି ଉପକରଣର ରେକର୍ଡ ମାଗଣା। Pro ରେ ଅସୀମିତ ରେକର୍ଡ ଏବଂ PDF ରିପୋର୍ଟ ମିଳେ। Property Pro ରେ ସ୍ଥାନ ଅନୁସାରେ ଉପକରଣଗୁଡ଼ିକୁ ସଜାଇ ପାରିବେ।
+pl|Dodaj trzy urządzenia bezpłatnie. Pro oferuje nieograniczoną liczbę wpisów i raporty PDF. Property Pro umożliwia też grupowanie urządzeń według lokalizacji.
+pt-BR|Cadastre três aparelhos grátis. Pro oferece registros ilimitados e relatórios em PDF. Property Pro também agrupa os aparelhos por local.
+pt-PT|Registe três aparelhos gratuitamente. Pro oferece registos ilimitados e relatórios em PDF. Property Pro também agrupa os aparelhos por localização.
+pa|ਤਿੰਨ ਉਪਕਰਣਾਂ ਦੇ ਰਿਕਾਰਡ ਮੁਫ਼ਤ ਹਨ। Pro ਵਿੱਚ ਬੇਅੰਤ ਰਿਕਾਰਡ ਅਤੇ PDF ਰਿਪੋਰਟਾਂ ਮਿਲਦੀਆਂ ਹਨ। Property Pro ਵਿੱਚ ਥਾਂ ਮੁਤਾਬਕ ਉਪਕਰਣਾਂ ਦੇ ਸਮੂਹ ਵੀ ਬਣਾ ਸਕਦੇ ਹੋ।
+ro|Înregistrează gratuit trei aparate. Pro include înregistrări nelimitate și rapoarte PDF. Property Pro grupează aparatele și după locație.
+ru|Добавьте три прибора бесплатно. Pro даёт неограниченное число записей и отчёты PDF. Property Pro также группирует приборы по месту установки.
+sk|Tri spotrebiče si môžete zaregistrovať zadarmo. Pro ponúka neobmedzené záznamy a správy PDF. Property Pro navyše zoskupuje spotrebiče podľa miesta.
+sl|Brezplačno dodajte tri naprave. Pro ponuja neomejene zapise in poročila PDF. Property Pro omogoča tudi združevanje naprav po lokaciji.
+es|Registra tres aparatos gratis. Pro ofrece registros ilimitados e informes en PDF. Property Pro también permite agrupar los aparatos por ubicación.
+sv|Registrera tre apparater gratis. Pro ger obegränsat antal poster och PDF-rapporter. Property Pro grupperar även apparater efter plats.
+ta|மூன்று சாதனங்களை இலவசமாகப் பதிவு செய்யலாம். Pro இல் வரம்பற்ற பதிவுகளும் PDF அறிக்கைகளும் கிடைக்கும். Property Pro இல் இடத்தின் அடிப்படையிலும் சாதனங்களைத் தொகுக்கலாம்.
+te|మూడు పరికరాలను ఉచితంగా నమోదు చేయండి. Pro లో అపరిమిత రికార్డులు మరియు PDF నివేదికలు లభిస్తాయి. Property Pro లో స్థలం ఆధారంగా పరికరాలను సమూహాలుగా ఉంచవచ్చు.
+th|บันทึกเครื่องใช้ได้ฟรี 3 เครื่อง Pro เพิ่มบันทึกได้ไม่จำกัดและออกรายงาน PDF ส่วน Property Pro ยังจัดกลุ่มเครื่องใช้ตามสถานที่ได้ด้วย
+tr|Üç cihaz kaydı ücretsizdir. Pro sınırsız kayıt ve PDF raporları sunar. Property Pro ayrıca cihazları konuma göre gruplandırır.
+uk|Додайте три прилади безкоштовно. Pro пропонує необмежену кількість записів і PDF-звіти. Property Pro також групує прилади за місцем розташування.
+ur|تین آلات کا ریکارڈ مفت رکھیں۔ Pro میں لامحدود ریکارڈ اور PDF رپورٹس دستیاب ہیں۔ Property Pro میں آلات کو مقام کے لحاظ سے بھی گروپ کیا جا سکتا ہے۔
+vi|Ghi lại ba thiết bị miễn phí. Pro cho phép lưu không giới hạn và xuất báo cáo PDF. Property Pro còn hỗ trợ nhóm thiết bị theo vị trí.

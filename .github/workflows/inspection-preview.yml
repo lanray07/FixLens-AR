@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
+      - run: python3 Tools/check_catalogs.py
       - run: python3 Tools/check_inspections.py
       - name: Build simulator app
         run: |

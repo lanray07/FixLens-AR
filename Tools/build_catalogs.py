@@ -15,6 +15,7 @@ nav = [line.split('|') for line in (root/'Tools/navigation.tsv').read_text(encod
 langs = dict(pb='pt-BR',pt='pt-PT',zh='zh-Hans',zt='zh-Hant')
 draft = read(store/'inspections.json')
 keys = list(read(raw/'en.json'))
+plans=dict(line.split('|') for line in (root/'Tools/plans.txt').read_text(encoding='utf8').splitlines())
 tables = {}
 review = {}
 rows = dict(re.findall(r'"([\w-]+)": "([^"]+\|[^"]+)"', (app/'Models/FixLensModels.swift').read_text(encoding='utf8')))
@@ -30,6 +31,9 @@ for lang,*labels in nav:
     fixes.update(dict(zip(['Appliance','Save','Washing Machine','Dishwasher','Fridge','Boiler'],[words[3],words[7],*words[9:13]])))
     fixes.update(read(root/'Tools/translation_fixes.json').get(code,{}))
     fixes['OCR']='OCR'
+    for phrase in keys:
+        if phrase.startswith(('Keep three appliance records','The free plan includes')):
+            fixes[phrase]=plans[code]
     values.update(fixes)
     flags=[]
     for key,text in values.items():
@@ -63,6 +67,6 @@ for code,data in draft.items():
     keywords=[]
     for word in [words[i] for i in (3,5,8,9,10,11,12,2)]+[table['Calendar'],'AR']:
         if word not in keywords and len(','.join(keywords+[word]).encode())<=100: keywords.append(word)
-    listings[code]=dict(name="FixLens AR",keywords=','.join(keywords),description='\n\n'.join([data['description'],table['Use the camera on supported devices or enter model details manually. Set an inspection date and keep a history of observations. Place your own AR markers on detected surfaces.'],table['The free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.'],table['Privacy Policy']+' https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md',table['Terms of Use (EULA)']+' https://www.apple.com/legal/internet-services/itunes/dev/stdeula/']))
+    listings[code]=dict(name="FixLens AR",keywords=','.join(keywords),description='\n\n'.join([data['description'],table['The free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.'],table['Privacy Policy']+' https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md',table['Terms of Use (EULA)']+' https://www.apple.com/legal/internet-services/itunes/dev/stdeula/']))
 assert len(listings)==50
 dump(store/'listings.json',listings)
