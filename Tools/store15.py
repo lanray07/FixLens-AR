@@ -40,6 +40,28 @@ info,=infos
 build,=api(f'builds?filter[app]={app}&filter[version]=15')
 print('Build 15', {k:build['attributes'][k] for k in ['processingState','expired','usesNonExemptEncryption']})
 assert build['id']=='132959fc-b02b-4068-b24e-3bd47a2b51e0'
+assert build['attributes']['processingState']=='VALID' and not build['attributes']['expired']
+assert build['attributes']['usesNonExemptEncryption'] in (None,False)
+if build['attributes']['usesNonExemptEncryption'] is None:
+    sync('builds',None,build,dict(usesNonExemptEncryption=False))
+assert api('builds/'+build['id'])['attributes']['usesNonExemptEncryption'] is False
+base='appStoreVersions/'+version['id']
+current=api(base+'/build')
+if current and current['id']!=build['id']:
+    assert current['attributes']['version']=='14'
+if not current or current['id']!=build['id']:
+    api(base+'/relationships/build','PATCH',dict(type='builds',id=build['id']))
+assert api(base+'/build')['id']==build['id']
+print('Build 15 attached')
+review=api(base+'/appStoreReviewDetail')
+notes="""FixLens AR 1.0 (15) replaces the simulated scanner and sample inventory in build 14 with a household appliance inspection log. I own FixLens AR and publish other apps, but share no code or assets with them. No sign-in is required.
+
+Create a home profile and add an appliance. On supported devices, read a printed model label or enter WM 4200 manually. Confirm Washing Machine, choose a date, save and open History. Record an observation, then check the calendar and mark the task complete. A second appliance has its own history. The AR view lets the user place a marker on a visible surface. It does not automatically detect parts or diagnose faults.
+
+The app is for homeowners and people managing more than one property. It keeps model details, observations and next checks together instead of requiring separate calendar and inventory entries. Three records are free. FixLens Pro monthly or yearly adds unlimited records and PDF export. Property Pro monthly also groups records by location. Restore Purchases is available on the subscription screen. The inventory screenshots show Property Pro with example data."""
+sync('appStoreReviewDetails',None,review,dict(notes=notes))
+assert api(base+'/appStoreReviewDetail')['attributes']['notes']==notes
+print('Notes verified')
 ik,vk='appInfoLocalizations','appStoreVersionLocalizations'
 il,vl=locales(info,ik),locales(version,vk)
 print('Existing',sorted(il),sorted(vl))
