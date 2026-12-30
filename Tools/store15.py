@@ -49,6 +49,8 @@ def metadata(code):
     a=dict(locale=code,name=row['name'],subtitle=row['subtitle'],privacyPolicyUrl='https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md')
     b=dict(locale=code,supportUrl=primary['supportUrl'],marketingUrl=primary['marketingUrl'],**{k:row[k] for k in ['description','keywords','promotionalText']})
     il[code]=sync(ik,{'appInfo':link('appInfos',info['id'])},il.get(code),a)
+    if code not in vl:
+        vl[code]=locales(version,vk).get(code)
     vl[code]=sync(vk,{'appStoreVersion':link(version['type'],version['id'])},vl.get(code),b)
     for target,expected in [(il[code],a),(vl[code],b)]:
         assert all(target['attributes'].get(k)==v for k,v in expected.items()),code
@@ -56,10 +58,65 @@ def sets(code):
     return {r['attributes']['screenshotDisplayType']:r for r in api(vk+'/'+vl[code]['id']+'/appScreenshotSets')}
 def shots(row):
     return api('appScreenshotSets/'+row['id']+'/appScreenshots')
-for code in sorted(vl):
-    for display,row in sets(code).items():
-        images=shots(row)
-        print(code,display,len(images),[x['attributes']['fileName'] for x in images][:2])
-metadata('en-GB')
-metadata('ar-SA')
-print('Verified UK and Arabic drafts')
+
+import hashlib
+backed_up=set(["697772b5aeecb55b7a0caaf36bdb6122","8fc9411ddd83a70fa86e49986c0ab526","422f4633662e59ff5600c7112299eb25","5ea1ba87b0a35d7405eda9b9deb4eca3","40cd8bffd68b28922980ced2597fd3a2","4a1e07c8c9071f24eab4728e4a6739fe","22bd774ce3162eb1d6e6224e5ef0a1a6","6c4b09d7ecb8a7140da937e626351a8a","679c1ae47a3eac54cc49ed7a6f62d546","858131722a71cb8a7b812d8c5ba07098","231591e00691f6b685123a39b0ea5037","c383ead59a9c2f8452e530f35783adb3","ae55a6ade895b5361b3e542e71b9caf6","bb7af17f5522ae8b057accdf667b2019","07030273e598e132d1b14fb1150c9c07","07030273e598e132d1b14fb1150c9c07","e42351bd0db3fc8331f51f862caa90b7","74b3b95f5e43379b6e48a2f97c0c5788","fb00c413e2c780213652d1f55775bec8"])
+def checksum(data):
+    return hashlib.md5(data,usedforsecurity=False).hexdigest()
+def upload(row,name,data):
+    image=sync('appScreenshots',{'appScreenshotSet':link(row['type'],row['id'])},None,dict(fileName=name,fileSize=len(data)))
+    for op in image['attributes']['uploadOperations']:
+        start=op['offset']
+        headers={h['name']:h['value'] for h in op['requestHeaders']}
+        response=requests.put(op['url'],headers=headers,data=data[start:start+op['length']],timeout=90)
+        assert response.ok,response.status_code
+    sync('appScreenshots',None,image,dict(uploaded=True,sourceFileChecksum=checksum(data)))
+def remove(image):
+    api('appScreenshots/'+image['id'],'DELETE')
+def stage(code):
+    try:
+        metadata(code)
+        group=sets(code)
+        for device,display in [('iPhone','APP_IPHONE_67'),('iPad','APP_IPAD_PRO_3GEN_129')]:
+            row=group.get(display) or sync('appScreenshotSets',{'appStoreVersionLocalization':link(vk,vl[code]['id'])},None,dict(screenshotDisplayType=display))
+            current=shots(row)
+            files={f'{code}-{p}.png':Path(f'gallery/{device}/{code}-{p}.png').read_bytes() for p in ['calendar','label','inventory']}
+            expected=[checksum(data) for data in files.values()]
+            old=[i for i in current if i['attributes']['fileName'] not in files]
+            for i in old:
+                a=i['attributes']
+                if (a['sourceFileChecksum'] or '').lower() not in backed_up:
+                    raise ValueError('unmatched backup',a['fileName'],a['sourceFileChecksum'])
+            present={}
+            for i in current:
+                if i in old: continue
+                a=i['attributes']
+                if a['assetDeliveryState']['state'] in ('FAILED','AWAITING_UPLOAD'):
+                    remove(i)
+                else:
+                    present[a['fileName']]=i
+            for name,data in files.items():
+                if name not in present:
+                    if len(old)+len(present)>=10: remove(old.pop())
+                    upload(row,name,data)
+                    present[name]=True
+            for attempt in range(20):
+                result=[i['attributes'] for i in shots(row) if i['attributes']['fileName'] in files]
+                if len(result)==3 and all(a['assetDeliveryState']['state']=='COMPLETE' for a in result): break
+                time.sleep(4)
+            else: raise ValueError(display,[a['assetDeliveryState'] for a in result])
+            assert [a['sourceFileChecksum'].lower() for a in result]==expected,display
+            for i in old: remove(i)
+        if 'APP_IPHONE_65' in group:
+            for i in shots(group['APP_IPHONE_65']):
+                assert i['attributes']['sourceFileChecksum'].lower() in backed_up
+                remove(i)
+        print('Verified',code)
+        return True
+    except Exception as e:
+        print('Problem',code,str(e)[:350] if isinstance(e,(ValueError,AssertionError,KeyError)) else type(e).__name__)
+        return False
+with ThreadPoolExecutor(max_workers=6) as pool:
+    results=list(pool.map(stage,copy))
+print('Verified locales',sum(results))
+assert all(results)
