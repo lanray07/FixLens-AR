@@ -18,6 +18,7 @@ def api(route, method='GET', data=None):
         if res.status_code==429 or (res.status_code>=500 and method=='GET'):
             time.sleep(10*(attempt+1))
             continue
+        if 'json' not in res.headers.get('content-type',''): raise ValueError(route,res.status_code)
         raise ValueError(route,res.status_code,[(e['code'],e.get('detail','')[:180]) for e in res.json()['errors']])
     raise RuntimeError(route)
 def link(kind,id):
@@ -66,13 +67,15 @@ ik,vk='appInfoLocalizations','appStoreVersionLocalizations'
 il,vl=locales(info,ik),locales(version,vk)
 print('Existing',sorted(il),sorted(vl))
 primary=vl['en-GB']['attributes']
+def store_code(code):
+    return {'bn-IN':'bn-BD','nb':'no','sl':'sl-SI'}.get(code,code)
 def metadata(code):
     row=copy[code]
-    a=dict(locale=code,name=row['name'],subtitle=row['subtitle'],privacyPolicyUrl='https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md')
-    b=dict(locale=code,supportUrl=primary['supportUrl'],marketingUrl=primary['marketingUrl'],**{k:row[k] for k in ['description','keywords','promotionalText']})
-    il[code]=sync(ik,{'appInfo':link('appInfos',info['id'])},il.get(code),a)
-    if code not in vl:
-        vl[code]=locales(version,vk).get(code)
+    locale=store_code(code)
+    a=dict(locale=locale,name=row['name'],subtitle=row['subtitle'],privacyPolicyUrl='https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md')
+    b=dict(locale=locale,supportUrl=primary['supportUrl'],marketingUrl=primary['marketingUrl'],**{k:row[k] for k in ['description','keywords','promotionalText']})
+    il[code]=sync(ik,{'appInfo':link('appInfos',info['id'])},il.get(locale),a)
+    vl[code]=vl.get(locale) or locales(version,vk).get(locale)
     vl[code]=sync(vk,{'appStoreVersion':link(version['type'],version['id'])},vl.get(code),b)
     for target,expected in [(il[code],a),(vl[code],b)]:
         assert all(target['attributes'].get(k)==v for k,v in expected.items()),code
@@ -136,7 +139,9 @@ def stage(code):
         print('Verified',code)
         return True
     except Exception as e:
-        print('Problem',code,str(e)[:350] if isinstance(e,(ValueError,AssertionError,KeyError)) else type(e).__name__)
+        import traceback
+        print('line', traceback.extract_tb(e.__traceback__)[-1].lineno)
+        print('Problem',code,str(e)[:350] if isinstance(e,(ValueError,AssertionError,KeyError,AttributeError)) else type(e).__name__)
         return False
 with ThreadPoolExecutor(max_workers=6) as pool:
     results=list(pool.map(stage,copy))
