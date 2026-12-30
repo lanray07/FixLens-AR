@@ -25,10 +25,11 @@ for file in app.rglob("*.swift"):
 assert not strings-entries.keys(),strings-entries.keys()
 print(len(strings),"literal lookups covered")
 listings=read(root/"StoreDraft/listings.json")
-assert len(listings)==50
+assert len(listings)==50 and listings.keys()==read(root/"StoreDraft/inspections.json").keys()
 for code,row in listings.items():
     assert code in langs or code.split("-")[0] in langs
     assert 0<len(row["keywords"].encode())<=100 and 0<len(row["name"])<=30
+    assert 0<len(row["subtitle"])<=30 and 0<len(row["promotionalText"])<=170
     assert 0<len(row["description"])<=4000
     assert "PRIVACY_POLICY.md" in row["description"] and "stdeula/" in row["description"]
 print("50 listing field and link checks passed")

@@ -67,6 +67,6 @@ for code,data in draft.items():
     keywords=[]
     for word in [words[i] for i in (3,5,8,9,10,11,12,2)]+[table['Calendar'],'AR']:
         if word not in keywords and len(','.join(keywords+[word]).encode())<=100: keywords.append(word)
-    listings[code]=dict(name="FixLens AR",keywords=','.join(keywords),description='\n\n'.join([data['description'],table['The free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.'],table['Privacy Policy']+' https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md',table['Terms of Use (EULA)']+' https://www.apple.com/legal/internet-services/itunes/dev/stdeula/']))
+    listings[code]=dict(name="FixLens AR",subtitle=data["headline"],promotionalText=data["description"],keywords=','.join(keywords),description='\n\n'.join([data['description'],table['The free plan includes three appliance records. Pro adds unlimited records and PDF export. Property Pro also groups appliances by location.'],table['Privacy Policy']+' https://github.com/lanray07/FixLens-AR/blob/main/PRIVACY_POLICY.md',table['Terms of Use (EULA)']+' https://www.apple.com/legal/internet-services/itunes/dev/stdeula/']))
 assert len(listings)==50
 dump(store/'listings.json',listings)
