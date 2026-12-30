@@ -78,6 +78,7 @@ struct ApplianceScannerView: View {
         let copy = InspectionCopy(locale)
         Form {
             Section {
+                Text(copy.headline).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
                 Image(systemName: type == .unknown ? "viewfinder" : type.symbolName)
                     .font(.system(size: 64)).foregroundStyle(.mint)
                     .frame(maxWidth: .infinity).padding()

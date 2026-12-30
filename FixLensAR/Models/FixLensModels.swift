@@ -435,12 +435,61 @@ struct InspectionCopy {
         "te": "పరికరం జోడించండి|లేబుల్ చదవండి|మోడల్|పరికరం|ఆస్తి|తనిఖీ|తేదీ|సేవ్ చేయండి|చరిత్ర|వాషింగ్ మెషీన్|డిష్‌వాషర్|ఫ్రిజ్|బాయిలర్|ఇతరాలు",
         "ur": "آلہ شامل کریں|لیبل پڑھیں|ماڈل|آلہ|جائیداد|معائنہ|تاریخ|محفوظ کریں|تاریخچہ|واشنگ مشین|ڈش واشر|فریج|بوائلر|دیگر",
     ]
+    static let headlines = [
+        "en": "Track appliance checks",
+        "fr": "Suivez vos appareils",
+        "es": "Revisa tus electrodomésticos",
+        "de": "Geräteprüfungen planen",
+        "it": "Pianifica i controlli",
+        "pt": "Planeie as inspeções",
+        "pt-BR": "Agende suas inspeções",
+        "nl": "Plan apparaatcontroles",
+        "pl": "Zaplanuj przegląd sprzętu",
+        "ar": "خطّط لفحص أجهزتك",
+        "hi": "उपकरण की जाँच तय करें",
+        "ja": "家電の点検日を管理",
+        "ko": "가전제품 점검 일정 관리",
+        "zh": "安排家电检查",
+        "zh-Hant": "安排家電檢查",
+        "tr": "Cihaz kontrolünü planla",
+        "id": "Jadwalkan pemeriksaan",
+        "sv": "Planera nästa kontroll",
+        "ca": "Planifica les revisions",
+        "hr": "Planirajte pregled uređaja",
+        "cs": "Naplánujte kontrolu",
+        "da": "Planlæg næste eftersyn",
+        "fi": "Ajoita laitteen tarkastus",
+        "el": "Ορίστε τον επόμενο έλεγχο",
+        "he": "תכנון בדיקת מכשירים",
+        "hu": "Tervezze meg az ellenőrzést",
+        "ms": "Jadualkan pemeriksaan",
+        "nb": "Planlegg neste kontroll",
+        "ro": "Planifică inspecția",
+        "ru": "Запланируйте осмотр техники",
+        "sk": "Naplánujte kontrolu",
+        "sl": "Načrtujte pregled naprave",
+        "th": "วางแผนตรวจเครื่องใช้",
+        "uk": "Заплануйте огляд техніки",
+        "vi": "Lên lịch kiểm tra thiết bị",
+        "bn": "যন্ত্র পরীক্ষার দিন ঠিক করুন",
+        "gu": "તપાસનું આયોજન કરો",
+        "kn": "ತಪಾಸಣೆ ನಿಗದಿಪಡಿಸಿ",
+        "ml": "പരിശോധന നിശ്ചയിക്കുക",
+        "mr": "तपासणी ठरवा",
+        "or": "ଯାଞ୍ଚ ଯୋଜନା କରନ୍ତୁ",
+        "pa": "ਜਾਂਚ ਦੀ ਤਾਰੀਖ ਚੁਣੋ",
+        "ta": "ஆய்வைத் திட்டமிடுங்கள்",
+        "te": "తనిఖీని ప్లాన్ చేయండి",
+        "ur": "معائنے کی تاریخ طے کریں",
+    ]
+    let headline: String
     let words: [String]
     init(_ locale: Locale) {
         let code = locale.language.languageCode?.identifier ?? "en"
         var key = code == "no" ? "nb" : code
         if code == "zh", locale.language.script?.identifier == "Hant" { key = "zh-Hant" }
         if code == "pt", locale.region?.identifier == "BR" { key = "pt-BR" }
+        headline = Self.headlines[key] ?? Self.headlines["en"]!
         words = (Self.translations[key] ?? Self.translations["en"]!).components(separatedBy: "|")
     }
     var add: String { words[0] }
@@ -469,8 +518,14 @@ struct InspectionCopy {
     }
 
     func suggest(_ value: String) -> ApplianceType? {
+        if let exact = ApplianceType.allCases.first(where: {
+            $0 != .unknown && value.localizedCaseInsensitiveCompare(name($0)) == .orderedSame
+        }) { return exact }
         let matches = ApplianceType.allCases.filter { type in
-            type != .unknown && [name(type), type.displayName].contains { value.localizedCaseInsensitiveContains($0) }
+            type != .unknown && [name(type), type.displayName].contains { term in
+                let pattern = "(?<![\\p{L}])" + NSRegularExpression.escapedPattern(for: term) + "(?![\\p{L}])"
+                return value.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
+            }
         }
         return matches.count == 1 ? matches.first : nil
     }

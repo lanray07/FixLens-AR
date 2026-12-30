@@ -6,14 +6,15 @@ permissions:
   contents: read
 jobs:
   preview:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
+      - run: python3 Tools/check_inspections.py
       - name: Build simulator app
         run: |
           set -o pipefail
-          xcodebuild -quiet -project FixLensAR.xcodeproj -scheme FixLensAR -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/out" CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -quiet -project FixLensAR.xcodeproj -scheme FixLensAR -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/out" CODE_SIGNING_ALLOWED=NO build
       - name: Capture localised forms
         run: |
           set -eu

@@ -1,0 +1,202 @@
+{
+  "ar-SA": {
+    "headline": "خطّط لفحص أجهزتك",
+    "description": "امسح ملصق الطراز أو أدخله يدويًا. اختر الجهاز وحدد موعد الفحص التالي."
+  },
+  "bn-IN": {
+    "headline": "যন্ত্র পরীক্ষার দিন ঠিক করুন",
+    "description": "লেবেল স্ক্যান করুন বা মডেল লিখুন। যন্ত্র বেছে নিয়ে পরবর্তী পরীক্ষার তারিখ ঠিক করুন।"
+  },
+  "ca": {
+    "headline": "Planifica les revisions",
+    "description": "Escaneja l’etiqueta o escriu el model. Tria l’aparell i la data de la propera revisió."
+  },
+  "zh-Hans": {
+    "headline": "安排家电检查",
+    "description": "扫描标签或手动输入型号，选择设备并设置下次检查日期。"
+  },
+  "zh-Hant": {
+    "headline": "安排家電檢查",
+    "description": "掃描標籤或手動輸入型號，選擇設備並設定下次檢查日期。"
+  },
+  "hr": {
+    "headline": "Planirajte pregled uređaja",
+    "description": "Skenirajte oznaku ili unesite model. Odaberite uređaj i datum sljedećeg pregleda."
+  },
+  "cs": {
+    "headline": "Naplánujte kontrolu",
+    "description": "Načtěte štítek nebo zadejte model. Vyberte spotřebič a datum příští kontroly."
+  },
+  "da": {
+    "headline": "Planlæg næste eftersyn",
+    "description": "Scan mærkaten eller indtast modellen. Vælg apparat og dato for næste eftersyn."
+  },
+  "nl-NL": {
+    "headline": "Plan apparaatcontroles",
+    "description": "Scan het modelnummer of voer het in. Kies het apparaat en de datum van de volgende controle."
+  },
+  "en-AU": {
+    "headline": "Track appliance checks",
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection."
+  },
+  "en-CA": {
+    "headline": "Track appliance checks",
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection."
+  },
+  "en-GB": {
+    "headline": "Track appliance checks",
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection."
+  },
+  "en-US": {
+    "headline": "Track appliance checks",
+    "description": "Read a model label or enter it by hand. Choose the appliance and set the date of its next inspection."
+  },
+  "fi": {
+    "headline": "Ajoita laitteen tarkastus",
+    "description": "Skannaa tarra tai kirjoita malli. Valitse laite ja seuraava tarkastuspäivä."
+  },
+  "fr-FR": {
+    "headline": "Suivez vos appareils",
+    "description": "Scannez la référence du modèle ou saisissez-la. Choisissez l’appareil et la date du prochain contrôle."
+  },
+  "fr-CA": {
+    "headline": "Suivez vos appareils",
+    "description": "Scannez la référence du modèle ou saisissez-la. Choisissez l’appareil et la date du prochain contrôle."
+  },
+  "de-DE": {
+    "headline": "Geräteprüfungen planen",
+    "description": "Scanne die Modellbezeichnung oder gib sie ein. Wähle das Gerät und den nächsten Prüftermin."
+  },
+  "el": {
+    "headline": "Ορίστε τον επόμενο έλεγχο",
+    "description": "Σαρώστε την ετικέτα ή γράψτε το μοντέλο. Επιλέξτε συσκευή και ημερομηνία επόμενου ελέγχου."
+  },
+  "gu-IN": {
+    "headline": "તપાસનું આયોજન કરો",
+    "description": "લેબલ સ્કૅન કરો અથવા મોડેલ લખો. ઉપકરણ પસંદ કરી આગામી તપાસની તારીખ નક્કી કરો."
+  },
+  "he": {
+    "headline": "תכנון בדיקת מכשירים",
+    "description": "סרקו את התווית או הזינו את הדגם. בחרו מכשיר ותאריך לבדיקה הבאה."
+  },
+  "hi": {
+    "headline": "उपकरण की जाँच तय करें",
+    "description": "मॉडल का लेबल स्कैन करें या उसे लिखें। उपकरण चुनें और अगली जाँच की तारीख तय करें।"
+  },
+  "hu": {
+    "headline": "Tervezze meg az ellenőrzést",
+    "description": "Olvassa be a címkét vagy írja be a modellt. Válassza ki a készüléket és a következő ellenőrzés napját."
+  },
+  "id": {
+    "headline": "Jadwalkan pemeriksaan",
+    "description": "Pindai label atau ketik modelnya. Pilih peralatan dan tanggal pemeriksaan berikutnya."
+  },
+  "it": {
+    "headline": "Pianifica i controlli",
+    "description": "Scansiona o inserisci il modello. Scegli l’apparecchio e la data del prossimo controllo."
+  },
+  "ja": {
+    "headline": "家電の点検日を管理",
+    "description": "ラベルを読み取るか型番を入力し、機器を選んで次の点検日を設定できます。"
+  },
+  "kn-IN": {
+    "headline": "ತಪಾಸಣೆ ನಿಗದಿಪಡಿಸಿ",
+    "description": "ಲೇಬಲ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ ಮಾದರಿ ನಮೂದಿಸಿ. ಉಪಕರಣ ಆಯ್ಕೆಮಾಡಿ ಮುಂದಿನ ತಪಾಸಣೆ ದಿನಾಂಕ ನಿಗದಿಪಡಿಸಿ."
+  },
+  "ko": {
+    "headline": "가전제품 점검 일정 관리",
+    "description": "라벨을 스캔하거나 모델을 입력하세요. 기기를 선택하고 다음 점검 날짜를 정하세요."
+  },
+  "ms": {
+    "headline": "Jadualkan pemeriksaan",
+    "description": "Imbas label atau taip model. Pilih peralatan dan tarikh pemeriksaan seterusnya."
+  },
+  "ml-IN": {
+    "headline": "പരിശോധന നിശ്ചയിക്കുക",
+    "description": "ലേബൽ സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ മോഡൽ നൽകുക. ഉപകരണവും അടുത്ത പരിശോധനയുടെ തീയതിയും തിരഞ്ഞെടുക്കുക."
+  },
+  "mr-IN": {
+    "headline": "तपासणी ठरवा",
+    "description": "लेबल स्कॅन करा किंवा मॉडेल लिहा. उपकरण निवडा आणि पुढील तपासणीची तारीख ठरवा."
+  },
+  "nb": {
+    "headline": "Planlegg neste kontroll",
+    "description": "Skann etiketten eller skriv inn modellen. Velg apparat og dato for neste kontroll."
+  },
+  "or-IN": {
+    "headline": "ଯାଞ୍ଚ ଯୋଜନା କରନ୍ତୁ",
+    "description": "ଲେବଲ୍ ସ୍କାନ୍ କରନ୍ତୁ କିମ୍ବା ମଡେଲ୍ ଲେଖନ୍ତୁ। ଉପକରଣ ଓ ପରବର୍ତ୍ତୀ ଯାଞ୍ଚ ତାରିଖ ବାଛନ୍ତୁ।"
+  },
+  "pl": {
+    "headline": "Zaplanuj przegląd sprzętu",
+    "description": "Zeskanuj lub wpisz model. Wybierz urządzenie i datę kolejnego przeglądu."
+  },
+  "pt-BR": {
+    "headline": "Agende suas inspeções",
+    "description": "Leia a etiqueta ou digite o modelo. Escolha o aparelho e a data da próxima inspeção."
+  },
+  "pt-PT": {
+    "headline": "Planeie as inspeções",
+    "description": "Leia a etiqueta ou introduza o modelo. Escolha o aparelho e a data da próxima inspeção."
+  },
+  "pa-IN": {
+    "headline": "ਜਾਂਚ ਦੀ ਤਾਰੀਖ ਚੁਣੋ",
+    "description": "ਲੇਬਲ ਸਕੈਨ ਕਰੋ ਜਾਂ ਮਾਡਲ ਲਿਖੋ। ਉਪਕਰਣ ਚੁਣੋ ਅਤੇ ਅਗਲੀ ਜਾਂਚ ਦੀ ਤਾਰੀਖ ਤੈਅ ਕਰੋ।"
+  },
+  "ro": {
+    "headline": "Planifică inspecția",
+    "description": "Scanează eticheta sau introdu modelul. Alege aparatul și data următoarei inspecții."
+  },
+  "ru": {
+    "headline": "Запланируйте осмотр техники",
+    "description": "Отсканируйте этикетку или введите модель. Выберите прибор и дату следующего осмотра."
+  },
+  "sk": {
+    "headline": "Naplánujte kontrolu",
+    "description": "Načítajte štítok alebo zadajte model. Vyberte spotrebič a dátum ďalšej kontroly."
+  },
+  "sl": {
+    "headline": "Načrtujte pregled naprave",
+    "description": "Skenirajte oznako ali vnesite model. Izberite napravo in datum naslednjega pregleda."
+  },
+  "es-MX": {
+    "headline": "Revisa tus electrodomésticos",
+    "description": "Escanea el modelo o escríbelo. Selecciona el aparato y fija la fecha de la próxima revisión."
+  },
+  "es-ES": {
+    "headline": "Revisa tus electrodomésticos",
+    "description": "Escanea el modelo o escríbelo. Selecciona el aparato y fija la fecha de la próxima revisión."
+  },
+  "sv": {
+    "headline": "Planera nästa kontroll",
+    "description": "Skanna etiketten eller skriv in modellen. Välj apparat och datum för nästa kontroll."
+  },
+  "ta-IN": {
+    "headline": "ஆய்வைத் திட்டமிடுங்கள்",
+    "description": "லேபிளை ஸ்கேன் செய்யவும் அல்லது மாதிரியை உள்ளிடவும். சாதனத்தையும் அடுத்த ஆய்வு தேதியையும் தேர்ந்தெடுக்கவும்."
+  },
+  "te-IN": {
+    "headline": "తనిఖీని ప్లాన్ చేయండి",
+    "description": "లేబుల్ స్కాన్ చేయండి లేదా మోడల్ నమోదు చేయండి. పరికరం మరియు తదుపరి తనిఖీ తేదీని ఎంచుకోండి."
+  },
+  "th": {
+    "headline": "วางแผนตรวจเครื่องใช้",
+    "description": "สแกนฉลากหรือพิมพ์รุ่น เลือกเครื่องใช้และวันที่ตรวจครั้งถัดไป"
+  },
+  "tr": {
+    "headline": "Cihaz kontrolünü planla",
+    "description": "Model etiketini tara veya modeli gir. Cihazı ve sonraki kontrol tarihini seç."
+  },
+  "uk": {
+    "headline": "Заплануйте огляд техніки",
+    "description": "Зіскануйте етикетку або введіть модель. Виберіть прилад і дату наступного огляду."
+  },
+  "ur-PK": {
+    "headline": "معائنے کی تاریخ طے کریں",
+    "description": "لیبل اسکین کریں یا ماڈل درج کریں۔ آلہ منتخب کریں اور اگلے معائنے کی تاریخ مقرر کریں۔"
+  },
+  "vi": {
+    "headline": "Lên lịch kiểm tra thiết bị",
+    "description": "Quét nhãn hoặc nhập mẫu máy. Chọn thiết bị và ngày kiểm tra tiếp theo."
+  }
+}
