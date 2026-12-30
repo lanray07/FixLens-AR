@@ -1,18 +1,20 @@
 # FixLens AR Privacy Policy
 
-Effective date: July 28, 2026
+Version 1.0, build 15
 
-FixLens AR is a safety-first home maintenance guidance app. The app is designed to work with local mock data by default and does not require account sign-in.
+FixLens AR is a safety-first home maintenance guidance app. It works without signing in.
 
 ## Data The App Handles
 
 FixLens AR may store appliance profiles, maintenance tasks, scan results, voice transcripts, error-code notes, reports, and subscription status on your device so the app can show your maintenance history and reminders.
 
-Camera, microphone, speech recognition, and notification permissions are used only when you choose the related feature. Camera input supports appliance scanning and AR guidance. Microphone and speech recognition input support voice questions and transcripts. Notifications support maintenance reminders.
+The camera reads text you select and shows AR markers. FixLens AR does not save the camera feed. You can type a label instead. System keyboard dictation uses your device and keyboard settings. Spoken playback can read model and task details aloud. Notifications are optional and may display task details on your lock screen.
 
 ## Data Sharing
 
 FixLens AR does not sell personal data. The app does not share your local maintenance records with third-party advertisers.
+
+A PDF may include property names, model labels and personal observations. Check it before sharing. Copies you export outside FixLens AR are not removed by deleting app records.
 
 If you purchase a subscription, Apple processes the transaction through the App Store. FixLens AR receives StoreKit entitlement information needed to unlock subscription features, but it does not receive your full payment card details.
 
@@ -26,6 +28,6 @@ FixLens AR provides educational maintenance guidance only. It does not replace q
 
 ## Contact
 
-For support or privacy questions, use the support channel at:
+For support or privacy questions, use the public support channel below. Do not post personal details, appliance labels, addresses or reports there.
 
 https://github.com/lanray07/FixLens-AR/issues
