@@ -1,0 +1,31 @@
+name: Stage FixLens 15
+on:
+  push:
+    branches: [codex/fixlens-store15]
+    paths: ['Tools/store15.py', '.github/workflows/store15.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency: fixlens-store15
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 Tools/check_catalogs.py
+      - uses: actions/download-artifact@v6
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52823323224
+          name: inspection-previews
+          path: gallery
+      - run: python3 -m pip install requests pyjwt cryptography Pillow
+      - run: python3 Tools/check_previews.py gallery
+      - run: python3 -u Tools/store15.py
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          ISSUER: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_API_PRIVATE_KEY }}
