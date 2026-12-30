@@ -45,3 +45,21 @@ jobs:
           name: inspection-previews
           path: previews
           if-no-files-found: error
+  validate:
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
+        with:
+          name: inspection-previews
+          path: gallery
+      - run: python3 -m pip install Pillow
+      - run: python3 Tools/package_gallery.py gallery
+      - uses: actions/upload-artifact@v6
+        with:
+          name: store-draft-50-locales
+          path: gallery.zip
+          compression-level: 0
+          if-no-files-found: error
